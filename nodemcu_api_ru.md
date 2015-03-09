@@ -1,5 +1,6 @@
 # **Описание NodeMCU API** #
 Перевод 4refr0nt [esp8266.ru](http://esp8266.ru)<br />
+[Обсуждение перевода](http://esp8266.ru/forum/threads/russkij-perevod-nodemcu-api.138/)
 ###Версия перевода 
 09.03.2015
 
