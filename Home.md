@@ -1,5 +1,6 @@
 [中文版本API文档](https://github.com/nodemcu/nodemcu-firmware/wiki/nodemcu_api_cn)<br />
-[API doc English](https://github.com/nodemcu/nodemcu-firmware/wiki/nodemcu_api_en)
+[API doc English](https://github.com/nodemcu/nodemcu-firmware/wiki/nodemcu_api_en)<br />
+[API - Документация на русском](https://github.com/nodemcu/nodemcu-firmware/wiki/nodemcu_api_ru)
 
 ###change log: 
 2015-02-13<br />
