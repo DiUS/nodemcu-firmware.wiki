@@ -1254,9 +1254,9 @@ wifi.sta.setip(cfg)
 cfg: table contain ip, netmask, and gateway<br />
 ```lua
 {
-  "ip":"192.168.0.111",
-  "netmask":"255.255.255.0",
-  "gateway":"192.168.0.1"
+  ip="192.168.0.111",
+  netmask="255.255.255.0",
+  gateway="192.168.0.1"
 }
 ```
 
