@@ -1268,9 +1268,9 @@ true if success, false if fail.
 ```lua
   cfg =
   {
-    "ip":"192.168.0.111",
-    "netmask":"255.255.255.0",
-    "gateway":"192.168.0.1"
+    ip="192.168.0.111",
+    netmask="255.255.255.0",
+    gateway="192.168.0.1"
   }
   wifi.sta.setip(cfg)
 
