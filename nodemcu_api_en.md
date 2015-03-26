@@ -19,7 +19,7 @@
  - [node.led()](#nodeled) --deprecated
  - [node.input()](#nodeinput)
  - [node.output()](#nodeoutput)
- - [node.readvdd33()](#nodereadvdd33)
+ - [node.readvdd33()](#nodereadvdd33) --deprecated, moved to adc.readvdd33()
  - [node.compile()](#nodecompile)
 
 ###file module
@@ -113,6 +113,7 @@
 
 ###adc module
  - [adc.read()](#adcread)
+ - [adc.readvdd33()](#adcreadvdd33)
 
 ###uart module
  - [uart.setup()](#uartsetup)
@@ -2570,6 +2571,40 @@ id = 0
 
 ####Returns
 adc value
+
+####See also
+**-**   []()
+
+**-** [Back to Index](#index)
+
+
+## node.readvdd33()
+####Description
+Reading vdd33 pin voltage
+
+####Syntax
+node.readvdd33()
+
+####Parameters
+no parameters
+####Returns
+mV
+
+####Example
+
+```lua
+    print(node.readvdd33())
+```
+output
+>3345
+
+```lua
+    v = node.readvdd33() / 1000
+    print(v)
+    v=nil
+```
+output
+>3.315
 
 ####See also
 **-**   []()
