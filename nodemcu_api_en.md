@@ -2578,12 +2578,12 @@ adc value
 **-** [Back to Index](#index)
 
 
-## node.readvdd33()
+## adc.readvdd33()
 ####Description
 Reading vdd33 pin voltage
 
 ####Syntax
-node.readvdd33()
+adc.readvdd33()
 
 ####Parameters
 no parameters
@@ -2593,13 +2593,13 @@ mV
 ####Example
 
 ```lua
-    print(node.readvdd33())
+    print(adc.readvdd33())
 ```
 output
 >3345
 
 ```lua
-    v = node.readvdd33() / 1000
+    v = adc.readvdd33() / 1000
     print(v)
     v=nil
 ```
