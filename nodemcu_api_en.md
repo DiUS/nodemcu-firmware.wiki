@@ -2628,7 +2628,7 @@ uart.setup( id, baud, databits, parity, stopbits, echo )
 
 ####Parameters
 id = 0, only 1 uart supported.<br />
-baud = 9600, 19200, 38400, 57600, 74880, 115200, 230400, 460800, 921600. not tested more than 115200<br />
+baud = 300, 600, 1200, 2400, 4800, 9600, 19200, 38400, 57600, 74880, 115200, 230400, 460800, 921600, 1843200, 2686400. <br />
 databits = 5, 6, 7, 8. <br />
 parity = 0(none).<br />
 stopbits = 1(1 stopbit), 2(2 stopbit).<br />
