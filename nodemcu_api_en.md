@@ -166,7 +166,8 @@
  - [mqtt.client:publish()](#mqttclientpublish)
  - [mqtt.client:subscribe()](#mqttclientsubscribe)
  - [mqtt.client:on()](#mqttclienton)
-
+###WS2812 module
+ - [ws2812.writergb()](#ws2812_writergb)
 **-**[Back to Index](#index)
 
 # Summary
@@ -3666,5 +3667,24 @@ nil.
 
 ####See also
 **-**   []()
+#WS2812 Module
 
+<a id="ws2812_writergb"></a>
+## ws2812.writergb()
+####Description
+Send the RGB Data in 8bits to WS2812
+
+####Syntax
+ws2812.writeegb(pin, string.char(R1,G1,B1(,R2,G2,B2...)) )
+
+####Parameters
+pin = Supported all the PINs(0,1,2...)<br />
+R1 = The first WS2812 though the line's Red Channel's Parameters（0-255）<br />
+G1 = The first WS2812 though the line's Green Channel's Parameters（0-255） <br />
+B1 = The first WS2812 though the line's Blue Channel's Parameters（0-255） <br />
+... You can connect a lot of WS2812...<br />
+R2,G2,B2 is the next WS2812's Red, Green and Blue Channel's Parameters <br />
+
+####Return
+nil
 **-** [Back to Index](#index)
