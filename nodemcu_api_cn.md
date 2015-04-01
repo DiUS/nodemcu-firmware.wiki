@@ -145,6 +145,8 @@
 [mqtt:publish()](#mqtt_publish)<br />
 [mqtt:subscribe()](#mqtt_subscribe)<br />
 [mqtt:on()](#mqtt_on)<br />
+###WS2812模块
+[ws2812.writergb()](#ws2812_writergb)<br />
 
 **-**[Back to Index](#index)
 <a id="change_log"></a>
@@ -3126,5 +3128,28 @@ nil.
 
 ####参见
 **-**   []()
+#WS2812 模块
+##常量
+无
 
+<a id="ws2812_writergb"></a>
+## ws2812.writergb()
+####描述
+将RGB编码成8bit数据发送至WS2812
+
+####语法
+ws2812.writeegb(pin, string.char(R1,G1,B1(,R2,G2,B2...)) )
+
+####参数
+pin = 支持所有PIN(0,1,2...)<br />
+R1 = 级联的第一个WS2812的红色通道（0-255）
+G1 = 级联的第一个WS2812的绿色通道（0-255）
+B1 = 级联的第一个WS2812的蓝色通道（0-255）
+... 可几乎无限级联,R2,G2,B2为下一个级联的LED的红绿蓝参数
+
+####返回值
+nil
+
+####参见
+**-**   []()
 **-** [Back to Index](#index)
