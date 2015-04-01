@@ -166,8 +166,10 @@
  - [mqtt.client:publish()](#mqttclientpublish)
  - [mqtt.client:subscribe()](#mqttclientsubscribe)
  - [mqtt.client:on()](#mqttclienton)
+
 ###WS2812 module
  - [ws2812.writergb()](#ws2812_writergb)
+
 **-**[Back to Index](#index)
 
 # Summary
