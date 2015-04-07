@@ -3677,7 +3677,7 @@ nil.
 Send the RGB Data in 8bits to WS2812
 
 ####Syntax
-ws2812.writeegb(pin, string.char(R1,G1,B1(,R2,G2,B2...)) )
+ws2812.writergb(pin, string.char(R1,G1,B1(,R2,G2,B2...)) )
 
 ####Parameters
 pin = Supported all the PINs(0,1,2...)<br />
