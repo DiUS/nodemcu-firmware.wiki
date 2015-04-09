@@ -198,6 +198,14 @@
 
 ** [*] D0(GPIO16) can only be used as gpio read/write. no interrupt supported. no pwm/i2c/ow supported. **
 
+####Example
+   
+```lua
+      gpio = {[0]=3,[1]=10,[2]=4,[3]=9,[4]=2,[5]=1,[10]=12,[12]=6,[14]=5,[15]=8,[16]=0}
+
+      pin = gpio[2] -- connect the signal wire to pin 4
+```
+
 **-**[Back to Index](#index)
 
 ##GPIO OLD TABLE (Before build 20141212)
