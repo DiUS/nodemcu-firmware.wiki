@@ -1487,6 +1487,9 @@ return nil if ip = "0.0.0.0".
     ip, nm = wifi.ap.getip()
     print(nm)
     -- 255.255.255.0
+    ip, nm, gw = wifi.ap.getip()
+    print(gw)
+    -- 192.168.4.1
 ```
 
 ####See also
