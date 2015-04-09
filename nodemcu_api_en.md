@@ -965,6 +965,10 @@ wifi.STATION, wifi.SOFTAP, wifi.STATIONAP
 ####Description
 setup wifi operation mode.
 
+wifi.STATION is when the device is connected to another wifi router. This is often done to give the device access to the internet. 
+wifi.SOFTAP is when the device is acting as ONLY an access point. This mode will allow you to see the device in the list of wifi networks. In this mode your computer can connect to the device creating a local area network. Unless you change the value, the ESP8266 device will be given a local IP address of 192.168.4.1 and assign your computer the next available IP, such as: 192.168.4.2.
+wifi.STATIONAP is a combination of wifi.STATION and wifi.SOFTAP. It allows you to create a local wifi connection AND connect to another wifi router.
+
 ####Syntax
 wifi.setmode(mode)
 
