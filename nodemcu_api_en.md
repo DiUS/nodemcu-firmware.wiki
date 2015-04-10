@@ -630,12 +630,12 @@ file.open(filename, mode)
 ####Parameters
 filename: file to be opened, directories are not supported<br />
 mode:<br />
-   "r": read mode (the default)<br />
-   "w": write mode<br />
-   "a": append mode<br />
-   "r+": update mode, all previous data is preserved<br />
-   "w+": update mode, all previous data is erased<br />
-   "a+": append update mode, previous data is preserved, writing is only allowed at the end of file
+*    "r": read mode (the default)<br />
+*    "w": write mode<br />
+*    "a": append mode<br />
+*    "r+": update mode, all previous data is preserved<br />
+*    "w+": update mode, all previous data is erased<br />
+*    "a+": append update mode, previous data is preserved, writing is only allowed at the end of file
 
 ####Returns
 nil: file not opened, or not exists.
@@ -973,15 +973,18 @@ wifi.STATION, wifi.SOFTAP, wifi.STATIONAP
 ####Description
 setup wifi operation mode.
 
-wifi.STATION is when the device is connected to another wifi router. This is often done to give the device access to the internet. 
-wifi.SOFTAP is when the device is acting as ONLY an access point. This mode will allow you to see the device in the list of wifi networks. In this mode your computer can connect to the device creating a local area network. Unless you change the value, the ESP8266 device will be given a local IP address of 192.168.4.1 and assign your computer the next available IP, such as: 192.168.4.2.
-wifi.STATIONAP is a combination of wifi.STATION and wifi.SOFTAP. It allows you to create a local wifi connection AND connect to another wifi router.
+* wifi.STATION is when the device is connected to another wifi router. This is often done to give the device access to the internet. 
+* wifi.SOFTAP is when the device is acting as ONLY an access point. This mode will allow you to see the device in the list of wifi networks. In this mode your computer can connect to the device creating a local area network. Unless you change the value, the ESP8266 device will be given a local IP address of 192.168.4.1 and assign your computer the next available IP, such as: 192.168.4.2.
+* wifi.STATIONAP is a combination of wifi.STATION and wifi.SOFTAP. It allows you to create a local wifi connection AND connect to another wifi router.
 
 ####Syntax
 wifi.setmode(mode)
 
 ####Parameters
-mode: value should be: wifi.STATION, wifi.SOFTAP or wifi.STATIONAP
+mode: value should be: 
+* wifi.STATION
+* wifi.SOFTAP
+* wifi.STATIONAP
 
 ####Returns
 current mode after setup
