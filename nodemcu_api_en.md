@@ -1455,7 +1455,7 @@ return nil if ip = "0.0.0.0".
 
 ## wifi.ap.config()
 ####Description
-set ssid and password in ap mode.
+set ssid and pwd in ap mode. Be sure to make the pwd value at least 8 characters! If you don't make the pwd value 8 characters, it will default to no password and not set the value for ssid. It will still work as an access point, but you will see a name in your wifi list like: ESP_9997C3
 
 ####Syntax
 wifi.ap.config(cfg)
@@ -1468,7 +1468,7 @@ cfg: lua table to setup ap.
 ```lua
      cfg={}
      cfg.ssid="myssid"
-     cfg.pwd="mypwd"
+     cfg.pwd="mypassword"
      wifi.ap.config(cfg)
 ```
 
