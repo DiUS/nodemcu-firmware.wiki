@@ -1925,9 +1925,9 @@ nil
      du = tmr.now() – pulse1
      print(du)
      pulse1 = tmr.now()
-     if level == 1 then gpio.trig(1, "down ") else gpio.trig(1, "up ") end
+     if level == 1 then gpio.trig(1, "down") else gpio.trig(1, "up") end
     end
-    gpio.trig(1, "down ",pin1cb)
+    gpio.trig(1, "down",pin1cb)
 
 ```
 
