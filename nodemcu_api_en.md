@@ -170,6 +170,10 @@
 ###WS2812 module
  - [ws2812.writergb()](#ws2812_writergb)
 
+###cjson module
+ - [cjson.encode()](#cjson_encode)
+ - [cjson.decode()](#cjson_decode)
+
 **-**[Back to Index](#index)
 
 # Summary
@@ -3716,4 +3720,45 @@ R2,G2,B2 is the next WS2812's Red, Green and Blue Channel's Parameters <br />
 
 ####Return
 nil
+
+<a id="cjson_encode"></a>
+## cjson.encode()
+####Description
+Encode table to json string
+
+####Syntax
+cjson.encode(table)
+
+####Parameters
+table = data to encode<br />
+
+
+####Return
+json string
+
+####Example
+```lua
+print(cjson.encode({key="value"}))
+```
+
+<a id="cjson_decode"></a>
+## cjson.decode()
+####Description
+Decode json string to table
+
+####Syntax
+cjson.decode(s)
+
+####Parameters
+s = string to decode<br />
+
+####Return
+Lua table
+
+####Example
+```lua
+t= cjson.decode("{\"key\":\"value\"}")
+for k,v in pairs(t) do print(k,v) end
+```
+
 **-** [Back to Index](#index)
