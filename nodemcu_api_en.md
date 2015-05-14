@@ -174,6 +174,62 @@
  - [cjson.encode()](#cjson_encode)
  - [cjson.decode()](#cjson_decode)
 
+###u8g module
+- [u8g.ssd1306_128x64_i2c()](#u8g_ssd1306_128x64_i2c)
+- [u8g.ssd1306_128x64_spi()](#u8g_ssd1306_128x64_spi)
+- [u8g.pcd8544_84x48()](#u8g.pcd8544_84x48)
+
+###u8g.disp sub-module
+- [u8g.disp:drawBitmap()](#u8gdisp_drawBitmap)
+- [u8g.disp:drawBox()](https://code.google.com/p/u8glib/wiki/userreference#drawBox)
+- [u8g.disp:drawCicrle()](https://code.google.com/p/u8glib/wiki/userreference#drawCircle)
+- [u8g.disp:drawDisc()](https://code.google.com/p/u8glib/wiki/userreference#drawDisc)
+- [u8g.disp:drawEllipse()](https://code.google.com/p/u8glib/wiki/userreference#drawEllipse)
+- [u8g.disp:drawFilledEllipse()](https://code.google.com/p/u8glib/wiki/userreference#drawFilledEllipse)
+- [u8g.disp:drawFrame()](https://code.google.com/p/u8glib/wiki/userreference#drawFrame)
+- [u8g.disp:drawHLine()](https://code.google.com/p/u8glib/wiki/userreference#drawHLine)
+- [u8g.disp:drawLine()](https://code.google.com/p/u8glib/wiki/userreference#drawLine)
+- [u8g.disp:drawPixel()](https://code.google.com/p/u8glib/wiki/userreference#drawPixel)
+- [u8g.disp:drawRBox()](https://code.google.com/p/u8glib/wiki/userreference#drawRBox)
+- [u8g.disp:drawRFrame()](https://code.google.com/p/u8glib/wiki/userreference#drawRFrame)
+- [u8g.disp:drawStr()](https://code.google.com/p/u8glib/wiki/userreference#drawStr)
+- [u8g.disp:drawStr90()](https://code.google.com/p/u8glib/wiki/userreference#drawStr90)
+- [u8g.disp:drawStr180()](https://code.google.com/p/u8glib/wiki/userreference#drawStr180)
+- [u8g.disp:drawStr270()](https://code.google.com/p/u8glib/wiki/userreference#drawStr270)
+- [u8g.disp:drawTriangle()](https://code.google.com/p/u8glib/wiki/userreference#drawTriangle)
+- [u8g.disp:drawVLine()](https://code.google.com/p/u8glib/wiki/userreference#drawVLine)
+- [u8g.disp:drawXBM()](#u8gdisp_drawXBM)
+- [u8g.disp:firstPage()](https://code.google.com/p/u8glib/wiki/userreference#firstPage)
+- [u8g.disp:getColorIndex()](https://code.google.com/p/u8glib/wiki/userreference#getColorIndex)
+- [u8g.disp:getFontAscent()](https://code.google.com/p/u8glib/wiki/userreference#getFontAscent)
+- [u8g.disp:getFontDescent()](https://code.google.com/p/u8glib/wiki/userreference#getFontDescent)
+- [u8g.disp:getFontLineSpacing()](https://code.google.com/p/u8glib/wiki/userreference#getFontLineSpacing)
+- [u8g.disp:getHeight()](https://code.google.com/p/u8glib/wiki/userreference#getHeight)
+- [u8g.disp:getMode()](https://code.google.com/p/u8glib/wiki/userreference#getMode)
+- [u8g.disp:getWidth()](https://code.google.com/p/u8glib/wiki/userreference#getWidth)
+- [u8g.disp:getStrWidth()](https://code.google.com/p/u8glib/wiki/userreference#getStrWidth)
+- [u8g.disp:nextPage()](https://code.google.com/p/u8glib/wiki/userreference#nextPage)
+- [u8g.disp:setColorIndex()](https://code.google.com/p/u8glib/wiki/userreference#setColorIndex)
+- [u8g.disp:setDefaultBackgroundColor()](https://code.google.com/p/u8glib/wiki/userreference#setDefaultBackgroundColor)
+- [u8g.disp:setDefaultForegroundColor()](https://code.google.com/p/u8glib/wiki/userreference#setDefaultForegroundColor)
+- [u8g.disp:setFont()](#u8gdisp_setFont)
+- [u8g.disp:setFontLineSpacingFactor()](https://code.google.com/p/u8glib/wiki/userreference#setFontLineSpacingFactor)
+- [u8g.disp:setFontPosBaseline()](https://code.google.com/p/u8glib/wiki/userreference#setFontPosBaseline)
+- [u8g.disp:setFontPosBottom()](https://code.google.com/p/u8glib/wiki/userreference#setFontPosBottom)
+- [u8g.disp:setFontPosCenter()](https://code.google.com/p/u8glib/wiki/userreference#setFontPosCenter)
+- [u8g.disp:setFontPosTop()](https://code.google.com/p/u8glib/wiki/userreference#setFontPosTop)
+- [u8g.disp:setFontRefHeightAll()](https://code.google.com/p/u8glib/wiki/userreference#setFontRefHeightAll)
+- [u8g.disp:setFontRefHeightExtendedText()](https://code.google.com/p/u8glib/wiki/userreference#setFontRefHeightExtendedText)
+- [u8g.disp:setFontRefHeightText()](https://code.google.com/p/u8glib/wiki/userreference#setFontRefHeightText)
+- [u8g.disp:setRot90()](https://code.google.com/p/u8glib/wiki/userreference#setRot90)
+- [u8g.disp:setRot180()](https://code.google.com/p/u8glib/wiki/userreference#setRot180)
+- [u8g.disp:setRot270()](https://code.google.com/p/u8glib/wiki/userreference#setRot270)
+- [u8g.disp:setScale2x2()](https://code.google.com/p/u8glib/wiki/userreference#setScale2x2)
+- [u8g.disp:sleepOn()](https://code.google.com/p/u8glib/wiki/userreference#sleepOn)
+- [u8g.disp:sleepOff()](https://code.google.com/p/u8glib/wiki/userreference#sleepOff)
+- [u8g.disp:undoRotation()](https://code.google.com/p/u8glib/wiki/userreference#undoRotation)
+- [u8g.disp:undoScale()](https://code.google.com/p/u8glib/wiki/userreference#undoScale)
+
 **-**[Back to Index](#index)
 
 # Summary
@@ -3760,5 +3816,160 @@ Lua table
 t= cjson.decode("{\"key\":\"value\"}")
 for k,v in pairs(t) do print(k,v) end
 ```
+
+**-** [Back to Index](#index)
+
+#u8g module
+##CONSTANT
+u8g.DRAW_UPPER_RIGHT, u8g.DRAW_UPPER_LEFT, u8g.DRAW_LOWER_RIGHT, u8g.DRAW_LOWER_LEFT, u8g.DRAW_ALL,
+u8g.MODE_BW, u8g.MODE_GRAY2BIT
+
+u8g.font_6x10, ...
+
+<a id="u8g_ssd1306_128x64_i2c"></a>
+## u8g.ssd1306_128x64_i2c()
+####Description
+Initialize an SSD1306 128x64 display via I2C.
+
+####Syntax
+u8g.ssd1306_128x64_i2c(sla)
+
+####Parameters
+sla: I2C slave address.
+
+####Returns
+u8g display.
+
+####Example
+```lua
+sda = 5
+scl = 6
+i2c.setup(0, sda, scl, i2c.SLOW)
+
+sla = 0x3c
+disp = u8g.ssd1306_128x64_i2c(sla)
+```
+####See also
+
+**-** [Back to Index](#index)
+
+<a id="u8g_ssd1306_128x64_spi"></a>
+## u8g.ssd1306_128x64_spi()
+####Description
+Initialize an SSD1306 128x64 display via SPI.
+
+####Syntax
+u8g.ssd1306_128x64_spi(cs, dc, res)
+
+####Parameters
+cs: GPIO pin for /CS.<br />
+dc: GPIO pin for DC.<br />
+res: GPIO pin for /RES.
+
+####Returns
+u8g display.
+
+####Example
+```lua
+spi.setup(1, spi.MASTER, spi.CPOL_LOW, spi.CPHA_LOW, spi.DATABITS_8, 0)
+
+cs  = 8 -- GPIO15, pull-down 10k to GND
+dc  = 4 -- GPIO2
+res = 0 -- GPIO16, RES is optional YMMV
+disp = u8g.ssd1306_128x64_spi(cs, dc, res)
+```
+####See also
+
+**-** [Back to Index](#index)
+
+#u8g display sub-module
+The Lua bindings for this library closely follow u8glib's object oriented C++ API.
+Visit the [u8glib homepage](https://code.google.com/p/u8glib/) for technical details.
+
+<a id="u8gdisp_drawBitmap"></a>
+## u8g.disp:drawBitmap()
+####Description
+Draw a bitmap at the specified x/y position (upper left corner of the bitmap).
+Parts of the bitmap may be outside the display boundaries. The bitmap is specified by the array bitmap. A cleared bit means: Do not draw a pixel. A set bit inside the array means: Write pixel with the current color index. For a monochrome display, the color index 0 will usually clear a pixel and the color index 1 will set a pixel.
+
+####Syntax
+disp.drawBitmap(x, y, cnt, h, bitmap)
+
+####Parameters
+x: X-position (left position of the bitmap).<br />
+y: Y-position (upper position of the bitmap).<br />
+cnt: Number of bytes of the bitmap in horizontal direction. The width of the bitmap is cnt*8.<br />
+h: Height of the bitmap.<br />
+bitmap: Bitmap data supplied as string.
+
+####Returns
+nil
+
+####Example
+`lua_examples/u8glib/u8g_bitmaps.lua`
+
+####See also
+[u8glib drawBitmap()](https://code.google.com/p/u8glib/wiki/userreference#drawBitmap)
+
+**-** [Back to Index](#index)
+
+<a id="u8gdisp_drawXBM"></a>
+## u8g.disp:drawXBM()
+####Description
+Draw a XBM Bitmap. Position (x,y) is the upper left corner of the bitmap.
+XBM contains monochrome, 1-bit bitmaps. This procedure only draws pixel values 1. The current color index is used for drawing (see setColorIndex). Pixel with value 0 are not drawn (transparent).
+
+Bitmaps and XBMs are supplied as strings to `drawBitmap()` and `drawXBM()`. This off-loads all data handling from the u8g module to generic methods for binary files. In contrast to the source code based inclusion of XBMs into u8glib, it's required to provide precompiled binary files. This can be performed online with [Online-Utility's Image Converter](http://www.online-utility.org/image_converter.jsp): Convert from XBM to MONO format and upload the binary result with [nodemcu-uploader.py](https://github.com/kmpm/nodemcu-uploader).
+
+####Syntax
+disp.drawXBM(x, y, w, h, bitmap)
+
+####Parameters
+x: X-position (left position of the bitmap).<br />
+y: Y-position (upper position of the bitmap).<br />
+w: Width of the bitmap.<br />
+h: Height of the bitmap.<br />
+bitmap: XBM data supplied as string.
+
+####Returns
+nil
+
+####Example
+`lua_examples/u8glib/u8g_bitmaps.lua`
+
+####See also
+[u8glib drawXBM()](https://code.google.com/p/u8glib/wiki/userreference#drawXBM)
+
+**-** [Back to Index](#index)
+
+<a id="u8gdisp_setFont"></a>
+## u8g.disp:setFont()
+####Description
+u8glib comes with a wide range of fonts for small displays.
+Since they need to be compiled into the firmware image, you'd need to include them in
+`app/include/u8g_config.h` and recompile. Simply add the desired fonts to the font table:
+```c
+#define U8G_FONT_TABLE \
+    U8G_FONT_TABLE_ENTRY(font_6x10)  \
+    U8G_FONT_TABLE_ENTRY(font_chikita)
+```
+They'll be available as `u8g.<font_name>` in Lua.
+
+####Syntax
+disp.setFont(font)
+
+####Parameters
+font: Constant to indentify pre-compiled font.
+
+####Returns
+nil
+
+####Example
+```lua
+disp:setFont(u8g.font_6x10)
+```
+
+####See also
+[u8glib setFont()](https://code.google.com/p/u8glib/wiki/userreference#setFont)
 
 **-** [Back to Index](#index)
