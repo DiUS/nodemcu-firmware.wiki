@@ -180,6 +180,7 @@
 - [u8g.pcd8544_84x48()](#u8g.pcd8544_84x48)
 
 ###u8g.disp sub-module
+- [u8g.disp:begin()](https://code.google.com/p/u8glib/wiki/userreference#begin)
 - [u8g.disp:drawBitmap()](#u8gdisp_drawBitmap)
 - [u8g.disp:drawBox()](https://code.google.com/p/u8glib/wiki/userreference#drawBox)
 - [u8g.disp:drawCicrle()](https://code.google.com/p/u8glib/wiki/userreference#drawCircle)
