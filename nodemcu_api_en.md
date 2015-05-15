@@ -183,7 +183,7 @@
 - [u8g.disp:begin()](https://code.google.com/p/u8glib/wiki/userreference#begin)
 - [u8g.disp:drawBitmap()](#u8gdisp_drawBitmap)
 - [u8g.disp:drawBox()](https://code.google.com/p/u8glib/wiki/userreference#drawBox)
-- [u8g.disp:drawCicrle()](https://code.google.com/p/u8glib/wiki/userreference#drawCircle)
+- [u8g.disp:drawCircle()](https://code.google.com/p/u8glib/wiki/userreference#drawCircle)
 - [u8g.disp:drawDisc()](https://code.google.com/p/u8glib/wiki/userreference#drawDisc)
 - [u8g.disp:drawEllipse()](https://code.google.com/p/u8glib/wiki/userreference#drawEllipse)
 - [u8g.disp:drawFilledEllipse()](https://code.google.com/p/u8glib/wiki/userreference#drawFilledEllipse)
