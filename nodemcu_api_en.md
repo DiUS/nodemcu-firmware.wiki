@@ -35,6 +35,7 @@
  - [file.list()](#filelist)
  - [file.format()](#fileformat)
  - [file.rename()](#filerename)
+ - [file.fsinfo()](#filefsinfo)
 
 ###wifi module
  - [wifi.setmode(mode)](#wifisetmode)
@@ -1030,22 +1031,23 @@ true: rename ok.
 Get file system info
 
 ####Syntax
-file.fsinfo()
+* `file.fsinfo()`
 
 ####Parameters
-nil
+* `nil`
 
 ####Returns
-* remaining (number)
-* used      (number)
-* total     (number)
+* `remaining` (number)
+* `used`      (number)
+* `total`     (number)
 
 ####Example
 
 ```lua
     -- get file system info
-    remain, used, total=file.fsinfo()
+    remaining, used, total=file.fsinfo()
     print("\nFile system info:\nTotal : "..total.." Bytes\nUsed : "..used.." Bytes\nRemain: "..remain.." Bytes\n")
+```
 
 ####See also
 
