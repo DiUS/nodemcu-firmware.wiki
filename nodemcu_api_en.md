@@ -1025,6 +1025,33 @@ true: rename ok.
 **-** [Back to Index](#index)
 
 
+## file.fsinfo()
+####Description
+Get file system info
+
+####Syntax
+file.fsinfo()
+
+####Parameters
+nil
+
+####Returns
+* remaining (number)
+* used      (number)
+* total     (number)
+
+####Example
+
+```lua
+    -- get file system info
+    remain, used, total=file.fsinfo()
+    print("\nFile system info:\nTotal : "..total.." Bytes\nUsed : "..used.." Bytes\nRemain: "..remain.." Bytes\n")
+
+####See also
+
+**-** [Back to Index](#index)
+
+
 #wifi module
 ##CONSTANT
 wifi.STATION, wifi.SOFTAP, wifi.STATIONAP
