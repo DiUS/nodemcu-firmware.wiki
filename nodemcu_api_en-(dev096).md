@@ -1,6 +1,6 @@
-# **NodeMCU API Instruction** #
+# **NodeMCU API Instruction (dev096 Branch)** #
 
-###version 0.9.5 build 2015-02-13
+###If your pull request is merged, please document your changes/additions here!
 
 
 ##INDEX
@@ -47,16 +47,16 @@
  - [wifi.sleeptype()](#wifisleeptype)
 
 ###wifi.sta sub-module
- - [wifi.sta.getconfig()](#wifistagetconfig)
- - [wifi.sta.config()](#wifistaconfig)
+ - [wifi.sta.getconfig()](#wifistagetconfig) --NEW!
+ - [wifi.sta.config()](#wifistaconfig) --NEW FEATURES!
  - [wifi.sta.connect()](#wifistaconnect)
  - [wifi.sta.disconnect()](#wifistadisconnect)
  - [wifi.sta.autoconnect()](#wifistaautoconnect)
  - [wifi.sta.getip()](#wifistagetip)
  - [wifi.sta.setip()](#wifistasetip)
- - [wifi.sta.getmac()](#wifistagetmac)
+ - [wifi.sta.getmac()](#wifistagetmac) --SYNTAX CHANGE
  - [wifi.sta.setmac()](#wifistasetmac)
- - [wifi.sta.getap()](#wifistagetap)
+ - [wifi.sta.getap()](#wifistagetap) --NEW FEATURES!
  - [wifi.sta.status()](#wifistastatus)
  - [wifi.sta.getbroadcast()](#wifistagetbroadcast)
  
@@ -64,7 +64,7 @@
  - [wifi.ap.config()](#wifiapconfig)
  - [wifi.ap.getip()](#wifiapgetip)
  - [wifi.ap.setip()](#wifiapsetip)
- - [wifi.ap.getmac()](#wifiapgetmac)
+ - [wifi.ap.getmac()](#wifiapgetmac) SYNTAX CHANGE
  - [wifi.ap.setmac()](#wifiapsetmac)
  - [wifi.ap.getbroadcast()](#wifiapgetbroadcast)
 
