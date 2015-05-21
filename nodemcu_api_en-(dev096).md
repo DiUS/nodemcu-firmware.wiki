@@ -1567,14 +1567,14 @@ set mac address in station mode.
 wifi.sta.setmac(mac)
 
 ####Parameters
-mac address in byte string, for example:"\024\024\024\024\024\024"
+mac address in string, for example:"DE:AD:BE:EF:7A:C0"
 
 ####Returns
 true if success, false if fail.
 
 ####Example
 ```lua
-    print(wifi.sta.setmac("\024\024\024\024\024\024"))
+    print(wifi.sta.setmac("DE:AD:BE:EF:7A:C0"))
 ```
 
 ####See also
@@ -1844,14 +1844,14 @@ set mac address in ap mode.
 wifi.ap.setmac(mac)
 
 ####Parameters
-mac address in byte string, for example:"\024\024\024\024\024\024"
+mac address in byte string, for example:"AC-1D-1C-B1-0B-22"
 
 ####Returns
 true if success, false if fail.
 
 ####Example
 ```lua
-    print(wifi.ap.setmac("\024\024\024\024\024\024"))
+    print(wifi.ap.setmac("AC-1D-1C-B1-0B-22"))
 ```
 
 ####See also
