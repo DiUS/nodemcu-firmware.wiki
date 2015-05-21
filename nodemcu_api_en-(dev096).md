@@ -1,6 +1,7 @@
-# **NodeMCU API Instruction (dev096 Branch)** #
+# **NodeMCU API Instruction** #
+Note: this document applies to the dev096 Branch ONLY.
 
-###If your pull request is merged, please document your changes/additions here!
+##If your pull request is merged, please document your changes/additions here!
 
 
 ##INDEX
