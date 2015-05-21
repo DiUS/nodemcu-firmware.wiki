@@ -38,8 +38,10 @@
  - [file.fsinfo()](#filefsinfo)
 
 ###wifi module
- - [wifi.setmode(mode)](#wifisetmode)
- - [wifi.getmode(mode)](#wifigetmode)
+ - [wifi.setmode()](#wifisetmode)
+ - [wifi.getmode()](#wifigetmode)
+ - [wifi.setphymode()](#wifisetphymode)
+ - [wifi.getphymode()](#wifigetphymode)
  - [wifi.startsmart()](#wifistartsmart)
  - [wifi.stopsmart()](#wifistopsmart)
  - [wifi.sleeptype()](#wifisleeptype)
@@ -1056,7 +1058,7 @@ Get file system info
 
 #wifi module
 ##CONSTANT
-wifi.STATION, wifi.SOFTAP, wifi.STATIONAP
+wifi.STATION, wifi.SOFTAP, wifi.STATIONAP, wifi.PHYMODE_B, wifi.PHYMODE_G, wifi.PHYMODE_N
 
 
 ## wifi.setmode()
@@ -1113,6 +1115,78 @@ wifi operation mode
 
 ####See also
 **-**   [wifi.setmode()](#wifi_setmode)
+
+
+**-** [Back to Index](#index)
+
+## wifi.setphymode()
+####Description
+Setup wifi physical mode.
+ 
+* wifi.PHYMODE_B - 802.11b, More range, Low Transfer rate, More current draw
+* wifi.PHYMODE_G - 802.11g, Medium range, Medium transfer rate, Medium current draw, Backwards compatible
+* wifi.PHYMODE_N - 802.11n, Least range, Fast transfer rate, Least current draw (STATION ONLY), Backwards
+
+Information from the Espressif datasheet v4.3
+
+|           Parameters                        |Typical Power Usage|
+|--------------------------------------------|-------------------|
+| Tx 802.11b, CCK 11Mbps, P OUT=+17dBm       |     170 mA        |
+|Tx 802.11g, OFDM 54Mbps, P OUT =+15dBm      |     140 mA        |
+|Tx 802.11n, MCS7 65Mbps, P OUT =+13dBm      |     120 mA        |
+Rx 802.11b, 1024 bytes packet length, -80dBm |      50 mA        |
+Rx 802.11g, 1024 bytes packet length, -70dBm |      56 mA        |
+Rx 802.11n, 1024 bytes packet length, -65dBm |      56 mA        |
+
+####Syntax
+wifi.setphymode(mode)
+
+####Parameters
+mode: value should be: 
+* wifi.PHYMODE_B
+* wifi.PHYMODE_G
+* wifi.PHYMODE_N
+
+####Returns
+Current physical mode after setup
+
+####Example
+
+```lua
+   --STATION 
+   wifi.setphymode()
+```
+####See also
+**-**   [wifi.getphymode()](#wifi_getphymode)
+
+
+**-** [Back to Index](#index)
+
+
+## wifi.getphymode()
+####Description
+get wifi physical mode.
+
+####Syntax
+wifi.getmode()
+
+####Parameters
+nil
+
+####Returns
+wifi physical mode
+* 1: wifi.PHYMODE_B
+* 2: wifi.PHYMODE_G
+* 3: wifi.PHYMODE_N
+
+####Example
+
+```lua
+    print(wifi.getphymode())
+```
+
+####See also
+**-**   [wifi.setphymode()](#wifisetphymode)
 
 
 **-** [Back to Index](#index)
