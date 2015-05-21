@@ -65,7 +65,7 @@ Note: this document applies to the dev096 Branch ONLY.
  - [wifi.ap.config()](#wifiapconfig)
  - [wifi.ap.getip()](#wifiapgetip)
  - [wifi.ap.setip()](#wifiapsetip)
- - [wifi.ap.getmac()](#wifiapgetmac) SYNTAX CHANGE
+ - [wifi.ap.getmac()](#wifiapgetmac) --SYNTAX CHANGE
  - [wifi.ap.setmac()](#wifiapsetmac)
  - [wifi.ap.getbroadcast()](#wifiapgetbroadcast)
 
