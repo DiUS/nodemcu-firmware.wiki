@@ -1592,9 +1592,13 @@ wifi.sta.getap(function(table))
 wifi.sta.getap(cfg, function(table))
 
 ####Parameters
-cfg: table that contains scan configuration
-function(table): a callback function to receive ap table when scan is done<br />
-    this function receive a table, the key is the bssid, value is other info in format: ssid,rssi,authmode,channel
+- cfg: table that contains scan configuration
+  - ssid: ssid == nil, don't filter ssid. 
+  - bssid: bssid == nil, don't filter bssid.
+  - channel: channel == 0, scan all channels, otherwise scan set channel.(Default is 0)
+  - show_hidden: show_hidden == 1, get info for router with hidden ssid.(Default is 0)
+- function(table): a callback function to receive ap table when scan is done<br />
+  - this function receive a table, the key is the bssid, value is other info in format: ssid,rssi,authmode,channel
 
 ####Returns
 nil
@@ -1610,7 +1614,7 @@ nil
     end
     wifi.sta.getap(listap)
 
- -- print ap list
+    -- print ap list
     function listap(t)
      print("\n\t\t\tSSID\t\t\t\t\tBSSID\t\t\t  RSSI\t\tAUTHMODE\t\tCHANNEL")
       for bssid,v in pairs(t) do
@@ -1619,6 +1623,21 @@ nil
       end
     end
     wifi.sta.getap(listap)
+
+    --check for specific AP
+    function listap(t)
+     print("\n\t\t\tSSID\t\t\t\t\tBSSID\t\t\t  RSSI\t\tAUTHMODE\t\tCHANNEL")
+      for bssid,v in pairs(t) do
+       local ssid, rssi, authmode, channel = string.match(v, "(.*),(-?%d+),(%d+),(%d+)")
+        print(string.format("%32.s",ssid).."\t"..bssid.."\t  "..rssi.."\t\t"..authmode.."\t\t\t"..channel)
+      end
+    end
+   scan_cfg={}
+   scan_cfg.ssid="myssid" 
+   scan_cfg.bssid="AA:AA:AA:AA:AA:AA" 
+   scan_cfg.channel=0
+   scan_cfg.show_hidden=1
+   wifi.sta.getap(scan_cfg, listap)
 
 ```
 
