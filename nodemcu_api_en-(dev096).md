@@ -47,6 +47,7 @@
  - [wifi.sleeptype()](#wifisleeptype)
 
 ###wifi.sta sub-module
+ - [wifi.sta.getconfig()](#wifistagetconfig)
  - [wifi.sta.config()](#wifistaconfig)
  - [wifi.sta.connect()](#wifistaconnect)
  - [wifi.sta.disconnect()](#wifistadisconnect)
@@ -1278,17 +1279,64 @@ wifi.NONE_SLEEP, wifi.LIGHT_SLEEP, wifi.MODEM_SLEEP
 #wifi.sta module
 
 
-## wifi.sta.config()
+## wifi.sta.getconfig()
 ####Description
-set ssid and password in station mode.
+Get wifi station configuration.<br />
+Note: If bssid_set is equal to 0 then bssid is irrelevant 
 
 ####Syntax
-wifi.sta.config(ssid, password)
+ssid, password, bssid_set, bssid=wifi.sta.getconfig()
+
+####Parameters
+nil
+
+####Returns
+ssid, password, bssid_set, bssid
+
+####Example
+
+```lua
+   --Get current Station configuration
+   ssid, password, bssid_set, bssid=wifi.sta.getconfig()
+   print("\nCurrent Station configuration:\nSSID : "..ssid
+   .."\nPassword  : "..password
+   .."\nBSSID_set  : "..bssid_set
+   .."\nBSSID: "..bssid.."\n")
+   ssid, password, bssid_set, bssid=nil, nil, nil, nil
+```
+
+####See also
+**-**   [wifi.sta.connect()](#wifi_sta_connect)<br />
+**-**   [wifi.sta.disconnect()](#wifi_sta_disconnect)
+
+
+**-** [Back to Index](#index)
+
+
+## wifi.sta.config()
+####Description
+Set wifi station configuration
+
+####Syntax
+wifi.sta.config(ssid, password)<br />
+wifi.sta.config(ssid, password, auto)<br />
+wifi.sta.config(ssid, password, bssid)<br />
+wifi.sta.config(ssid, password, auto, bssid)<br />
 
 ####Parameters
 
-ssid: string which is less than 32 bytes.<br />
-password: string which is less than 64 bytes.
+- ssid: string which is less than 32 bytes.<br />
+- password: string which is less than 64 bytes.<br />
+- auto: value of 0 or 1 (Default is 1)<br />
+  - 0: Disable auto connect and remain disconnected from Access Point <br />
+  - 1: Enable auto connect and connect to Access Point.<br />
+- bssid: String that contains the MAC address of the Access Point, (optional).<br />
+  - You can set bssid if you have multiple Access Points with the same ssid.<br />
+  - Note: if you set bssid for a specific SSID and would like to configure station to connect to the same ssid only without the bssid requirement, you MUST first configure to station to a different ssid first, then connect to the desired ssid<br />
+  - The following formats are valid:
+    - "DE-C1-A5-51-F1-ED"
+    - "AC-1D-1C-B1-0B-22"
+    - "DE AD BE EF 7A C0"
 
 ####Returns
 nil
@@ -1296,7 +1344,23 @@ nil
 ####Example
 
 ```lua
-    wifi.sta.config("myssid","mypassword")
+   --Connect to Access Point automatically when in range
+   wifi.sta.config("myssid", "password")
+      
+   --Connect to Access Point, User decides when to connect/disconnect to/from AP
+   wifi.sta.config("myssid", "mypassword", 0)
+   wifi.sta.connect()
+   --do some wifi stuff
+   wifi.sta.disconnect()
+   
+   --Connect to specific Access Point automatically when in range
+   wifi.sta.config("myssid", "mypassword", "12:34:56:78:90:12")
+
+   --Connect to specific Access Point, User decides when to connect/disconnect to/from AP
+   wifi.sta.config("myssid", "mypassword", 0, "12:34:56:78:90:12")
+   wifi.sta.connect()
+   --do some wifi stuff
+   wifi.sta.disconnect()
 ```
 
 ####See also
@@ -1525,11 +1589,12 @@ scan and get ap list as a lua table into callback function.
 
 ####Syntax
 wifi.sta.getap(function(table))
+wifi.sta.getap(cfg, function(table))
 
 ####Parameters
+cfg: table that contains scan configuration
 function(table): a callback function to receive ap table when scan is done<br />
-    this function receive a table, the key is the ssid, value is other info in format: authmode,rssi,bssid,channel
-
+    this function receive a table, the key is the bssid, value is other info in format: ssid,rssi,authmode,channel
 
 ####Returns
 nil
@@ -1547,12 +1612,14 @@ nil
 
  -- print ap list
     function listap(t)
-      for ssid,v in pairs(t) do
-        authmode, rssi, bssid, channel = string.match(v, "(%d),(-?%d+),(%x%x:%x%x:%x%x:%x%x:%x%x:%x%x),(%d+)")
-        print(ssid,authmode,rssi,bssid,channel)
+     print("\n\t\t\tSSID\t\t\t\t\tBSSID\t\t\t  RSSI\t\tAUTHMODE\t\tCHANNEL")
+      for bssid,v in pairs(t) do
+       local ssid, rssi, authmode, channel = string.match(v, "(.*),(-?%d+),(%d+),(%d+)")
+        print(string.format("%32.s",ssid).."\t"..bssid.."\t  "..rssi.."\t\t"..authmode.."\t\t\t"..channel)
       end
     end
     wifi.sta.getap(listap)
+
 ```
 
 ####See also
