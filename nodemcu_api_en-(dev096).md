@@ -1127,10 +1127,9 @@ Setup wifi physical mode.
 * wifi.PHYMODE_B
     802.11b, More range, Low Transfer rate, More current draw
 * wifi.PHYMODE_G
-    802.11g, Medium range, Medium transfer rate, Medium current draw, Backwards compatible
+    802.11g, Medium range, Medium transfer rate, Medium current draw
 * wifi.PHYMODE_N
-    802.11n, Least range, Fast transfer rate, Least current draw (STATION ONLY), Backwards
-
+    802.11n, Least range, Fast transfer rate, Least current draw (STATION ONLY)
 Information from the Espressif datasheet v4.3
 
 |           Parameters                        |Typical Power Usage|
