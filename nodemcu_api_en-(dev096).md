@@ -41,6 +41,7 @@ Note: this document applies to the dev096 Branch ONLY.
 ###wifi module
  - [wifi.setmode()](#wifisetmode)
  - [wifi.getmode()](#wifigetmode)
+ - [wifi.getchannel()](#wifigetchannel)
  - [wifi.setphymode()](#wifisetphymode)
  - [wifi.getphymode()](#wifigetphymode)
  - [wifi.startsmart()](#wifistartsmart)
@@ -1107,7 +1108,7 @@ wifi.getmode()
 nil
 
 ####Returns
-wifi operation mode
+current wifi operation mode
 
 ####Example
 
@@ -1120,6 +1121,31 @@ wifi operation mode
 
 
 **-** [Back to Index](#index)
+
+
+## wifi.getchannel()
+####Description
+get current wifi channel.
+
+####Syntax
+wifi.getchannel()
+
+####Parameters
+nil
+
+####Returns
+current wifi channel
+
+####Example
+
+```lua
+    print(wifi.getchannel())
+```
+
+####See also
+
+**-** [Back to Index](#index)
+
 
 ## wifi.setphymode()
 ####Description
