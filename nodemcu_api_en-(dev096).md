@@ -41,7 +41,7 @@ Note: this document applies to the dev096 Branch ONLY.
 ###wifi module
  - [wifi.setmode()](#wifisetmode)
  - [wifi.getmode()](#wifigetmode)
- - [wifi.getchannel()](#wifigetchannel)
+ - [wifi.getchannel()](#wifigetchannel) --NEW!
  - [wifi.setphymode()](#wifisetphymode)
  - [wifi.getphymode()](#wifigetphymode)
  - [wifi.startsmart()](#wifistartsmart)
