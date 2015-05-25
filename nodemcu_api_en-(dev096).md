@@ -2890,6 +2890,7 @@ adc value
 ## adc.readvdd33()
 ####Description
 Reading vdd33 pin voltage
+Note: Can't read vdd33 in station mode while connected to Access Point
 
 ####Syntax
 adc.readvdd33()
