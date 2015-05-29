@@ -41,24 +41,24 @@ Note: this document applies to the dev096 Branch ONLY.
 ###wifi module
  - [wifi.setmode()](#wifisetmode)
  - [wifi.getmode()](#wifigetmode)
- - [wifi.getchannel()](#wifigetchannel) --NEW!
- - [wifi.setphymode()](#wifisetphymode)
- - [wifi.getphymode()](#wifigetphymode)
+ - [wifi.getchannel()](#wifigetchannel) --Added on 05/22/2015
+ - [wifi.setphymode()](#wifisetphymode) --Added on 04/30/2015
+ - [wifi.getphymode()](#wifigetphymode) --Added on 04/30/2015
  - [wifi.startsmart()](#wifistartsmart)
  - [wifi.stopsmart()](#wifistopsmart)
  - [wifi.sleeptype()](#wifisleeptype)
 
 ###wifi.sta sub-module
- - [wifi.sta.getconfig()](#wifistagetconfig) --NEW!
- - [wifi.sta.config()](#wifistaconfig) --NEW FEATURES!
+ - [wifi.sta.getconfig()](#wifistagetconfig) --Added on 05/14/2015
+ - [wifi.sta.config()](#wifistaconfig) --Updated on 05/14/2015
  - [wifi.sta.connect()](#wifistaconnect)
  - [wifi.sta.disconnect()](#wifistadisconnect)
  - [wifi.sta.autoconnect()](#wifistaautoconnect)
  - [wifi.sta.getip()](#wifistagetip)
  - [wifi.sta.setip()](#wifistasetip)
- - [wifi.sta.getmac()](#wifistagetmac) --SYNTAX CHANGE
- - [wifi.sta.setmac()](#wifistasetmac)
- - [wifi.sta.getap()](#wifistagetap) --NEW FEATURES!
+ - [wifi.sta.getmac()](#wifistagetmac) --Updated on 05/14/2015
+ - [wifi.sta.setmac()](#wifistasetmac) --Updated on 05/14/2015
+ - [wifi.sta.getap()](#wifistagetap) --Updated on 05/14/2015
  - [wifi.sta.status()](#wifistastatus)
  - [wifi.sta.getbroadcast()](#wifistagetbroadcast)
  
@@ -66,8 +66,8 @@ Note: this document applies to the dev096 Branch ONLY.
  - [wifi.ap.config()](#wifiapconfig)
  - [wifi.ap.getip()](#wifiapgetip)
  - [wifi.ap.setip()](#wifiapsetip)
- - [wifi.ap.getmac()](#wifiapgetmac) --SYNTAX CHANGE
- - [wifi.ap.setmac()](#wifiapsetmac)
+ - [wifi.ap.getmac()](#wifiapgetmac) --Updated on 05/14/2015
+ - [wifi.ap.setmac()](#wifiapsetmac) --Updated on 05/14/2015
  - [wifi.ap.getbroadcast()](#wifiapgetbroadcast)
 
 ###timer module
