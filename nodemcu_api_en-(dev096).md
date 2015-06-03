@@ -58,7 +58,7 @@ Note: this document applies to the dev096 Branch ONLY.
  - [wifi.sta.setip()](#wifistasetip)
  - [wifi.sta.getmac()](#wifistagetmac) --Updated on 05/14/2015
  - [wifi.sta.setmac()](#wifistasetmac) --Updated on 05/14/2015
- - [wifi.sta.getap()](#wifistagetap) --Updated on 05/14/2015
+ - [wifi.sta.getap()](#wifistagetap) --Updated on 06/03/2015
  - [wifi.sta.status()](#wifistastatus)
  - [wifi.sta.getbroadcast()](#wifistagetbroadcast)
  
@@ -1616,6 +1616,8 @@ scan and get ap list as a lua table into callback function.
 ####Syntax
 wifi.sta.getap(function(table))
 wifi.sta.getap(cfg, function(table))
+wifi.sta.getap(format, function(table))
+wifi.sta.getap(cfg, format, function(table))
 
 ####Parameters
 - cfg: table that contains scan configuration
@@ -1623,6 +1625,9 @@ wifi.sta.getap(cfg, function(table))
   - bssid: bssid == nil, don't filter bssid.
   - channel: channel == 0, scan all channels, otherwise scan set channel.(Default is 0)
   - show_hidden: show_hidden == 1, get info for router with hidden ssid.(Default is 0)
+- format: Select output table format.
+  - 0: Old format (SSID : Authmode, RSSI, BSSID, Channel) (Default)
+  - 1: New format (BSSID : SSID, RSSI, Authmode, Channel)
 - function(table): a callback function to receive ap table when scan is done<br />
   - this function receive a table, the key is the bssid, value is other info in format: ssid,rssi,authmode,channel
 
