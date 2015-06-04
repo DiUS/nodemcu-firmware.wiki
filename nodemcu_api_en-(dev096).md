@@ -1625,11 +1625,13 @@ wifi.sta.getap(cfg, format, function(table))
   - bssid: bssid == nil, don't filter bssid.
   - channel: channel == 0, scan all channels, otherwise scan set channel.(Default is 0)
   - show_hidden: show_hidden == 1, get info for router with hidden ssid.(Default is 0)
-- format: Select output table format.
-  - 0: Old format (SSID : Authmode, RSSI, BSSID, Channel) (Default)
+- format: Select output table format, 0 or 1 is valid.(0 is Default)
+  - 0: Old format (SSID : Authmode, RSSI, BSSID, Channel) 
+    - NOTE: When using old format for table output, any duplicate SSIDs will be discarded.
   - 1: New format (BSSID : SSID, RSSI, Authmode, Channel)
 - function(table): a callback function to receive ap table when scan is done<br />
-  - this function receive a table, the key is the bssid, value is other info in format: ssid,rssi,authmode,channel
+  - This function receives a table, the key is the ssid, value is other info in format: authmode,rssi,bssid,channel
+  - If you are using the new output format, the key is the bssid, value is other info in format: ssid,rssi,authmode,channel
 
 ####Returns
 nil
@@ -1637,7 +1639,7 @@ nil
 ####Example
 
 ```lua
-    -- print ap list
+  -- print ap list
     function listap(t)
       for k,v in pairs(t) do
         print(k.." : "..v)
@@ -1645,17 +1647,37 @@ nil
     end
     wifi.sta.getap(listap)
 
-    -- print ap list
+  -- Print AP list that is easier to read
+    function listap(t)  (SSID : Authmode, RSSI, BSSID, Channel)
+     print("\n\t\t\tSSID\t\t\t\t\tBSSID\t\t\t  RSSI\t\tAUTHMODE\t\tCHANNEL")
+      for ssid,v in pairs(t) do
+       local authmode, rssi, bssid, channel = string.match(v, "(.*),(-?%d+),(%d+),(%d+)")
+        print(string.format("%32.s",ssid).."\t"..bssid.."\t  "..rssi.."\t\t"..authmode.."\t\t\t"..channel)
+      end
+    end
+    wifi.sta.getap(listap)
+
+--NOTE: The rest of the examples use the new style output format
+
+  -- print ap list
     function listap(t)
+      for k,v in pairs(t) do
+        print(k.." : "..v)
+      end
+    end
+    wifi.sta.getap(1, listap)
+
+  -- Print AP list that is easier to read
+    function listap(t)  (SSID : Authmode, RSSI, BSSID, Channel)
      print("\n\t\t\tSSID\t\t\t\t\tBSSID\t\t\t  RSSI\t\tAUTHMODE\t\tCHANNEL")
       for bssid,v in pairs(t) do
        local ssid, rssi, authmode, channel = string.match(v, "(.*),(-?%d+),(%d+),(%d+)")
         print(string.format("%32.s",ssid).."\t"..bssid.."\t  "..rssi.."\t\t"..authmode.."\t\t\t"..channel)
       end
     end
-    wifi.sta.getap(listap)
+    wifi.sta.getap(1, listap)
 
-    --check for specific AP
+  --check for specific AP
     function listap(t)
      print("\n\t\t\tSSID\t\t\t\t\tBSSID\t\t\t  RSSI\t\tAUTHMODE\t\tCHANNEL")
       for bssid,v in pairs(t) do
@@ -1668,7 +1690,7 @@ nil
    scan_cfg.bssid="AA:AA:AA:AA:AA:AA" 
    scan_cfg.channel=0
    scan_cfg.show_hidden=1
-   wifi.sta.getap(scan_cfg, listap)
+   wifi.sta.getap(scan_cfg, 1, listap)
 
    --get RSSI for currently configured AP
    function listap(t)
@@ -1684,7 +1706,7 @@ nil
   scan_cfg.channel=wifi.getchannel()
   scan_cfg.show_hidden=0
   ssid, tmp, bssid_set, bssid=nil, nil, nil, nil
-  wifi.sta.getap(scan_cfg, listap)
+  wifi.sta.getap(scan_cfg, 1, listap)
 
 ```
 
