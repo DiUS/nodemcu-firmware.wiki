@@ -38,22 +38,26 @@
  - [file.fsinfo()](#filefsinfo)
 
 ###wifi module
- - [wifi.setmode(mode)](#wifisetmode)
- - [wifi.getmode(mode)](#wifigetmode)
+ - [wifi.setmode()](#wifisetmode)
+ - [wifi.getmode()](#wifigetmode)
+ - [wifi.getchannel()](#wifigetchannel) --Added on 07/16/2015
+ - [wifi.setphymode()](#wifisetphymode) --Added on 07/16/2015
+ - [wifi.getphymode()](#wifigetphymode) --Added on 07/16/2015
  - [wifi.startsmart()](#wifistartsmart)
  - [wifi.stopsmart()](#wifistopsmart)
  - [wifi.sleeptype()](#wifisleeptype)
 
 ###wifi.sta sub-module
- - [wifi.sta.config()](#wifistaconfig)
+ - [wifi.sta.getconfig()](#wifistagetconfig) --Added on 07/16/2015
+ - [wifi.sta.config()](#wifistaconfig) --Updated on 07/16/2015
  - [wifi.sta.connect()](#wifistaconnect)
  - [wifi.sta.disconnect()](#wifistadisconnect)
  - [wifi.sta.autoconnect()](#wifistaautoconnect)
  - [wifi.sta.getip()](#wifistagetip)
  - [wifi.sta.setip()](#wifistasetip)
- - [wifi.sta.getmac()](#wifistagetmac)
- - [wifi.sta.setmac()](#wifistasetmac)
- - [wifi.sta.getap()](#wifistagetap)
+ - [wifi.sta.getmac()](#wifistagetmac) --Updated on 07/16/2015
+ - [wifi.sta.setmac()](#wifistasetmac) --Updated on 07/16/2015
+ - [wifi.sta.getap()](#wifistagetap) --Updated on 07/16/2015
  - [wifi.sta.status()](#wifistastatus)
  - [wifi.sta.getbroadcast()](#wifistagetbroadcast)
  
@@ -62,7 +66,7 @@
  - [wifi.ap.getip()](#wifiapgetip)
  - [wifi.ap.setip()](#wifiapsetip)
  - [wifi.ap.getmac()](#wifiapgetmac)
- - [wifi.ap.setmac()](#wifiapsetmac)
+ - [wifi.ap.setmac()](#wifiapsetmac) --Updated on 07/16/2015
  - [wifi.ap.getbroadcast()](#wifiapgetbroadcast)
 
 ###timer module
@@ -1118,6 +1122,105 @@ wifi operation mode
 **-** [Back to Index](#index)
 
 
+## wifi.getchannel()
+####Description
+get current wifi channel.
+
+####Syntax
+wifi.getchannel()
+
+####Parameters
+nil
+
+####Returns
+current wifi channel
+
+####Example
+
+```lua
+    print(wifi.getchannel())
+```
+
+####See also
+
+**-** [Back to Index](#index)
+
+
+## wifi.setphymode()
+####Description
+Setup wifi physical mode.
+ 
+* wifi.PHYMODE_B
+    802.11b, More range, Low Transfer rate, More current draw
+* wifi.PHYMODE_G
+    802.11g, Medium range, Medium transfer rate, Medium current draw
+* wifi.PHYMODE_N
+    802.11n, Least range, Fast transfer rate, Least current draw (STATION ONLY)
+Information from the Espressif datasheet v4.3
+
+|           Parameters                        |Typical Power Usage|
+|--------------------------------------------|-------------------|
+| Tx 802.11b, CCK 11Mbps, P OUT=+17dBm       |     170 mA        |
+|Tx 802.11g, OFDM 54Mbps, P OUT =+15dBm      |     140 mA        |
+|Tx 802.11n, MCS7 65Mbps, P OUT =+13dBm      |     120 mA        |
+Rx 802.11b, 1024 bytes packet length, -80dBm |      50 mA        |
+Rx 802.11g, 1024 bytes packet length, -70dBm |      56 mA        |
+Rx 802.11n, 1024 bytes packet length, -65dBm |      56 mA        |
+
+####Syntax
+wifi.setphymode(mode)
+
+####Parameters
+mode: value should be: 
+* wifi.PHYMODE_B
+* wifi.PHYMODE_G
+* wifi.PHYMODE_N
+
+####Returns
+Current physical mode after setup
+
+####Example
+
+```lua
+   --STATION 
+   wifi.setphymode()
+```
+####See also
+**-**   [wifi.getphymode()](#wifi_getphymode)
+
+
+**-** [Back to Index](#index)
+
+
+## wifi.getphymode()
+####Description
+get wifi physical mode.
+
+####Syntax
+wifi.getmode()
+
+####Parameters
+nil
+
+####Returns
+wifi physical mode
+* 1: wifi.PHYMODE_B
+* 2: wifi.PHYMODE_G
+* 3: wifi.PHYMODE_N
+
+####Example
+
+```lua
+    print(wifi.getphymode())
+```
+
+####See also
+**-**   [wifi.setphymode()](#wifisetphymode)
+
+
+**-** [Back to Index](#index)
+
+
 ## wifi.startsmart()
 ####Description
 starts to auto configuration, if success set up ssid and pwd automatically .
@@ -1198,20 +1301,64 @@ wifi.NONE_SLEEP, wifi.LIGHT_SLEEP, wifi.MODEM_SLEEP
 **-** [Back to Index](#index)
 
 
-#wifi.sta module
+## wifi.sta.getconfig()
+####Description
+Get wifi station configuration.<br />
+Note: If bssid_set is equal to 0 then bssid is irrelevant 
+
+####Syntax
+ssid, password, bssid_set, bssid=wifi.sta.getconfig()
+
+####Parameters
+nil
+
+####Returns
+ssid, password, bssid_set, bssid
+
+####Example
+
+```lua
+   --Get current Station configuration
+   ssid, password, bssid_set, bssid=wifi.sta.getconfig()
+   print("\nCurrent Station configuration:\nSSID : "..ssid
+   .."\nPassword  : "..password
+   .."\nBSSID_set  : "..bssid_set
+   .."\nBSSID: "..bssid.."\n")
+   ssid, password, bssid_set, bssid=nil, nil, nil, nil
+```
+
+####See also
+**-**   [wifi.sta.connect()](#wifi_sta_connect)<br />
+**-**   [wifi.sta.disconnect()](#wifi_sta_disconnect)
+
+
+**-** [Back to Index](#index)
 
 
 ## wifi.sta.config()
 ####Description
-set ssid and password in station mode.
+Set wifi station configuration
 
 ####Syntax
-wifi.sta.config(ssid, password)
+wifi.sta.config(ssid, password)<br />
+wifi.sta.config(ssid, password, auto)<br />
+wifi.sta.config(ssid, password, bssid)<br />
+wifi.sta.config(ssid, password, auto, bssid)<br />
 
 ####Parameters
 
-ssid: string which is less than 32 bytes.<br />
-password: string which is less than 64 bytes.
+- ssid: string which is less than 32 bytes.<br />
+- password: string which is less than 64 bytes.<br />
+- auto: value of 0 or 1 (Default is 1)<br />
+  - 0: Disable auto connect and remain disconnected from Access Point <br />
+  - 1: Enable auto connect and connect to Access Point.<br />
+- bssid: String that contains the MAC address of the Access Point, (optional).<br />
+  - You can set bssid if you have multiple Access Points with the same ssid.<br />
+  - Note: if you set bssid for a specific SSID and would like to configure station to connect to the same ssid only without the bssid requirement, you MUST first configure to station to a different ssid first, then connect to the desired ssid<br />
+  - The following formats are valid:
+    - "DE-C1-A5-51-F1-ED"
+    - "AC-1D-1C-B1-0B-22"
+    - "DE AD BE EF 7A C0"
 
 ####Returns
 nil
@@ -1219,7 +1366,23 @@ nil
 ####Example
 
 ```lua
-    wifi.sta.config("myssid","mypassword")
+   --Connect to Access Point automatically when in range
+   wifi.sta.config("myssid", "password")
+      
+   --Connect to Access Point, User decides when to connect/disconnect to/from AP
+   wifi.sta.config("myssid", "mypassword", 0)
+   wifi.sta.connect()
+   --do some wifi stuff
+   wifi.sta.disconnect()
+   
+   --Connect to specific Access Point automatically when in range
+   wifi.sta.config("myssid", "mypassword", "12:34:56:78:90:12")
+
+   --Connect to specific Access Point, User decides when to connect/disconnect to/from AP
+   wifi.sta.config("myssid", "mypassword", 0, "12:34:56:78:90:12")
+   wifi.sta.connect()
+   --do some wifi stuff
+   wifi.sta.disconnect()
 ```
 
 ####See also
@@ -1426,14 +1589,14 @@ set mac address in station mode.
 wifi.sta.setmac(mac)
 
 ####Parameters
-mac address in byte string, for example:"\024\024\024\024\024\024"
+mac address in string, for example:"DE:AD:BE:EF:7A:C0"
 
 ####Returns
 true if success, false if fail.
 
 ####Example
 ```lua
-    print(wifi.sta.setmac("\024\024\024\024\024\024"))
+    print(wifi.sta.setmac("DE:AD:BE:EF:7A:C0"))
 ```
 
 ####See also
@@ -1448,11 +1611,23 @@ scan and get ap list as a lua table into callback function.
 
 ####Syntax
 wifi.sta.getap(function(table))
+wifi.sta.getap(cfg, function(table))
+wifi.sta.getap(format, function(table))
+wifi.sta.getap(cfg, format, function(table))
 
 ####Parameters
-function(table): a callback function to receive ap table when scan is done<br />
-    this function receive a table, the key is the ssid, value is other info in format: authmode,rssi,bssid,channel
-
+- cfg: table that contains scan configuration
+  - ssid: ssid == nil, don't filter ssid. 
+  - bssid: bssid == nil, don't filter bssid.
+  - channel: channel == 0, scan all channels, otherwise scan set channel.(Default is 0)
+  - show_hidden: show_hidden == 1, get info for router with hidden ssid.(Default is 0)
+- format: Select output table format, 0 or 1 is valid.(0 is Default)
+  - 0: Old format (SSID : Authmode, RSSI, BSSID, Channel) 
+    - NOTE: When using old format for table output, any duplicate SSIDs will be discarded.
+  - 1: New format (BSSID : SSID, RSSI, Authmode, Channel)
+- function(table): a callback function to receive ap table when scan is done<br />
+  - This function receives a table, the key is the ssid, value is other info in format: authmode,rssi,bssid,channel
+  - If you are using the new output format, the key is the bssid, value is other info in format: ssid,rssi,authmode,channel
 
 ####Returns
 nil
@@ -1460,7 +1635,7 @@ nil
 ####Example
 
 ```lua
-    -- print ap list
+  -- print ap list
     function listap(t)
       for k,v in pairs(t) do
         print(k.." : "..v)
@@ -1468,14 +1643,67 @@ nil
     end
     wifi.sta.getap(listap)
 
- -- print ap list
-    function listap(t)
+  -- Print AP list that is easier to read
+    function listap(t)  (SSID : Authmode, RSSI, BSSID, Channel)
+     print("\n\t\t\tSSID\t\t\t\t\tBSSID\t\t\t  RSSI\t\tAUTHMODE\t\tCHANNEL")
       for ssid,v in pairs(t) do
-        authmode, rssi, bssid, channel = string.match(v, "(%d),(-?%d+),(%x%x:%x%x:%x%x:%x%x:%x%x:%x%x),(%d+)")
-        print(ssid,authmode,rssi,bssid,channel)
+       local authmode, rssi, bssid, channel = string.match(v, "(.*),(-?%d+),(%d+),(%d+)")
+        print(string.format("%32.s",ssid).."\t"..bssid.."\t  "..rssi.."\t\t"..authmode.."\t\t\t"..channel)
       end
     end
     wifi.sta.getap(listap)
+
+--NOTE: The rest of the examples use the new style output format
+
+  -- print ap list
+    function listap(t)
+      for k,v in pairs(t) do
+        print(k.." : "..v)
+      end
+    end
+    wifi.sta.getap(1, listap)
+
+  -- Print AP list that is easier to read
+    function listap(t)  (SSID : Authmode, RSSI, BSSID, Channel)
+     print("\n\t\t\tSSID\t\t\t\t\tBSSID\t\t\t  RSSI\t\tAUTHMODE\t\tCHANNEL")
+      for bssid,v in pairs(t) do
+       local ssid, rssi, authmode, channel = string.match(v, "(.*),(-?%d+),(%d+),(%d+)")
+        print(string.format("%32.s",ssid).."\t"..bssid.."\t  "..rssi.."\t\t"..authmode.."\t\t\t"..channel)
+      end
+    end
+    wifi.sta.getap(1, listap)
+
+  --check for specific AP
+    function listap(t)
+     print("\n\t\t\tSSID\t\t\t\t\tBSSID\t\t\t  RSSI\t\tAUTHMODE\t\tCHANNEL")
+      for bssid,v in pairs(t) do
+       local ssid, rssi, authmode, channel = string.match(v, "(.*),(-?%d+),(%d+),(%d+)")
+        print(string.format("%32.s",ssid).."\t"..bssid.."\t  "..rssi.."\t\t"..authmode.."\t\t\t"..channel)
+      end
+    end
+   scan_cfg={}
+   scan_cfg.ssid="myssid" 
+   scan_cfg.bssid="AA:AA:AA:AA:AA:AA" 
+   scan_cfg.channel=0
+   scan_cfg.show_hidden=1
+   wifi.sta.getap(scan_cfg, 1, listap)
+
+   --get RSSI for currently configured AP
+   function listap(t)
+     for bssid,v in pairs(t) do
+      local ssid, rssi, authmode, channel = string.match(v, "(.*),(-?%d+),(%d+),(%d+)")
+       print("CURRENT RSSI IS: "..rssi)
+     end
+   end
+  ssid, tmp, bssid_set, bssid=wifi.sta.getconfig() 
+  scan_cfg={}
+  scan_cfg.ssid=ssid 
+  if bssid_set==1 then scan_cfg.bssid=bssid else scan_cfg.bssid=nil end
+  scan_cfg.channel=wifi.getchannel()
+  scan_cfg.show_hidden=0
+  ssid, tmp, bssid_set, bssid=nil, nil, nil, nil
+  wifi.sta.getap(scan_cfg, 1, listap)
+
 ```
 
 ####See also
@@ -1681,14 +1909,14 @@ set mac address in ap mode.
 wifi.ap.setmac(mac)
 
 ####Parameters
-mac address in byte string, for example:"\024\024\024\024\024\024"
+mac address in byte string, for example:"AC-1D-1C-B1-0B-22"
 
 ####Returns
 true if success, false if fail.
 
 ####Example
 ```lua
-    print(wifi.ap.setmac("\024\024\024\024\024\024"))
+    print(wifi.ap.setmac("AC-1D-1C-B1-0B-22"))
 ```
 
 ####See also
