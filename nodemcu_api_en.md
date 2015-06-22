@@ -4237,6 +4237,7 @@ disp:setFont(u8g.font_6x10)
 
 **-** [Back to Index](#index)
 
+#dht module
 <a id="dht_read"></a>
 ## dht.read()
 ####Description
@@ -4276,5 +4277,7 @@ elseif( status == dht.ERROR_TIMEOUT ) then
 end
 
 ```
+
+**-**   []()
 
 **-** [Back to Index](#index)
