@@ -236,6 +236,11 @@
 - [u8g.disp:undoRotation()](https://code.google.com/p/u8glib/wiki/userreference#undoRotation)
 - [u8g.disp:undoScale()](https://code.google.com/p/u8glib/wiki/userreference#undoScale)
 
+###dht module
+ - [dht.read()](#dht_read)
+ - [dht.read11()](#dht_read11)
+ - [dht.readxx()](#dht_readxx)
+
 **-**[Back to Index](#index)
 
 # Summary
@@ -4229,5 +4234,47 @@ disp:setFont(u8g.font_6x10)
 
 ####See also
 [u8glib setFont()](https://code.google.com/p/u8glib/wiki/userreference#setFont)
+
+**-** [Back to Index](#index)
+
+<a id="dht_read"></a>
+## dht.read()
+####Description
+Read dht sensor.
+
+####Syntax
+dht.read(pin)
+
+####Parameters
+pin = pin number of dht sensor (can't be 0)<br />
+
+####Return
+number of status, temp,humi,temp_decimial,humi_decimial
+
+####Example
+```lua
+
+pin = 5
+status,temp,humi,temp_decimial,humi_decimial = dht.read(pin)
+if( status == dht.OK ) then
+  -- Integer firmware using this example
+  print(     
+    string.format(
+      "DHT Temperature:%d.%03d;Humidity:%d.%03d\r\n",
+      math.floor(temp),
+      temp_decimial,
+      math.floor(humi),
+      humi_decimial
+    )
+  )
+  -- Float firmware using this example
+  print("DHT Temperature:"..temp..";".."Humidity:"..humi)
+elseif( status == dht.ERROR_CHECKSUM ) then
+  print( "DHT Checksum error." );
+elseif( status == dht.ERROR_TIMEOUT ) then
+  print( "DHT Time out." );
+end
+
+```
 
 **-** [Back to Index](#index)
