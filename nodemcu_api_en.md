@@ -4241,7 +4241,7 @@ disp:setFont(u8g.font_6x10)
 <a id="dhtread"></a>
 ## dht.read()
 ####Description
-Read dht sensor.
+Read dht11, 21, 22, 33, 44 humidity temperature combo sensor.
 
 ####Syntax
 dht.read(pin)
@@ -4250,7 +4250,8 @@ dht.read(pin)
 pin = pin number of dht sensor (can't be 0)<br />
 
 ####Return
-number of status, temp,humi,temp_decimial,humi_decimial
+number of status, temperature, humidity, decimial of temperature, decimial of humidity.
+*Note: If using float firmware, the temperature, humidity already with decimial. 
 
 ####Example
 ```lua
@@ -4277,7 +4278,5 @@ elseif( status == dht.ERROR_TIMEOUT ) then
 end
 
 ```
-
-**-**   []()
 
 **-** [Back to Index](#index)
