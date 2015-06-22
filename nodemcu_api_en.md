@@ -4238,19 +4238,24 @@ disp:setFont(u8g.font_6x10)
 **-** [Back to Index](#index)
 
 #dht module
+##CONSTANT
+dht.OK, dht.ERROR_CHECKSUM, dht.ERROR_TIMEOUT<br />
+* dht.OK is 0, dht.ERROR_CHECKSUM is 1, dht.ERROR_TIMEOUT is 2
+
 <a id="dhtread"></a>
 ## dht.read()
 ####Description
-Read dht11, 21, 22, 33, 44 humidity temperature combo sensor.
+Read all kinds of dht sensors, including dht11, 21, 22, 33, 44 humidity temperature combo sensor.
 
 ####Syntax
 dht.read(pin)
 
 ####Parameters
-pin = pin number of dht sensor (can't be 0)<br />
+pin: pin number of dht sensor (can't be 0), type is number<br />
 
 ####Return
-number of status, temperature, humidity, decimial of temperature, decimial of humidity.
+integer of status, number of temperature, humidity, decimial of temperature, decimial of humidity.<br />
+status is integer, temperature, humidity, decimial of temperature, decimial of humidity is number.
 *Note: If using float firmware, the temperature, humidity already with decimial. 
 
 ####Example
@@ -4258,6 +4263,90 @@ number of status, temperature, humidity, decimial of temperature, decimial of hu
 
 pin = 5
 status,temp,humi,temp_decimial,humi_decimial = dht.read(pin)
+if( status == dht.OK ) then
+  -- Integer firmware using this example
+  print(     
+    string.format(
+      "DHT Temperature:%d.%03d;Humidity:%d.%03d\r\n",
+      math.floor(temp),
+      temp_decimial,
+      math.floor(humi),
+      humi_decimial
+    )
+  )
+  -- Float firmware using this example
+  print("DHT Temperature:"..temp..";".."Humidity:"..humi)
+elseif( status == dht.ERROR_CHECKSUM ) then
+  print( "DHT Checksum error." );
+elseif( status == dht.ERROR_TIMEOUT ) then
+  print( "DHT Time out." );
+end
+
+```
+
+<a id="dhtread11"></a>
+## dht.read11()
+####Description
+Read dht11 humidity temperature combo sensor.
+
+####Syntax
+dht.read11(pin)
+
+####Parameters
+pin: pin number of dht sensor (can't be 0), type is number<br />
+
+####Return
+integer of status, number of temperature, humidity, decimial of temperature, decimial of humidity.<br />
+status is integer, temperature, humidity, decimial of temperature, decimial of humidity is number.
+*Note: If using float firmware, the temperature, humidity already with decimial. 
+
+####Example
+```lua
+
+pin = 5
+status,temp,humi,temp_decimial,humi_decimial = dht.read11(pin)
+if( status == dht.OK ) then
+  -- Integer firmware using this example
+  print(     
+    string.format(
+      "DHT Temperature:%d.%03d;Humidity:%d.%03d\r\n",
+      math.floor(temp),
+      temp_decimial,
+      math.floor(humi),
+      humi_decimial
+    )
+  )
+  -- Float firmware using this example
+  print("DHT Temperature:"..temp..";".."Humidity:"..humi)
+elseif( status == dht.ERROR_CHECKSUM ) then
+  print( "DHT Checksum error." );
+elseif( status == dht.ERROR_TIMEOUT ) then
+  print( "DHT Time out." );
+end
+
+```
+
+<a id="dhtreadxx"></a>
+## dht.readxx()
+####Description
+Read all kinds of dht sensors, except dht11.
+
+####Syntax
+dht.readxx(pin)
+
+####Parameters
+pin: pin number of dht sensor (can't be 0), type is number<br />
+
+####Return
+integer of status, number of temperature, humidity, decimial of temperature, decimial of humidity.<br />
+status is integer, temperature, humidity, decimial of temperature, decimial of humidity is number.
+*Note: If using float firmware, the temperature, humidity already with decimial. 
+
+####Example
+```lua
+
+pin = 5
+status,temp,humi,temp_decimial,humi_decimial = dht.readxx(pin)
 if( status == dht.OK ) then
   -- Integer firmware using this example
   print(     
