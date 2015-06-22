@@ -237,9 +237,9 @@
 - [u8g.disp:undoScale()](https://code.google.com/p/u8glib/wiki/userreference#undoScale)
 
 ###dht module
- - [dht.read()](#dht_read)
- - [dht.read11()](#dht_read11)
- - [dht.readxx()](#dht_readxx)
+ - [dht.read()](#dhtread)
+ - [dht.read11()](#dhtread11)
+ - [dht.readxx()](#dhtreadxx)
 
 **-**[Back to Index](#index)
 
@@ -4238,7 +4238,7 @@ disp:setFont(u8g.font_6x10)
 **-** [Back to Index](#index)
 
 #dht module
-<a id="dht_read"></a>
+<a id="dhtread"></a>
 ## dht.read()
 ####Description
 Read dht sensor.
