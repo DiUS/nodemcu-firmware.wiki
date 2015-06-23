@@ -21,6 +21,7 @@
  - [node.output()](#nodeoutput)
  - [node.readvdd33()](#nodereadvdd33) --deprecated, moved to adc.readvdd33()
  - [node.compile()](#nodecompile)
+ - [node.setcpufreq()](#nodesetcpufreq)
 
 ###file module
  - [file.remove()](#fileremove)
@@ -660,6 +661,29 @@ nil
 ####See also
 **-**   []()
 
+**-** [Back to Index](#index)
+
+
+## node.setcpufreq()
+####Description
+Change the working CPU Frequency
+
+####Syntax
+node.setcpufreq(speed)
+
+####Parameters
+speed: node.CPU80MHZ or node.CPU160MHZ
+
+####Returns
+return targe CPU Frequency
+
+####Example
+
+```lua
+    node.setcpufreq(node.CPU80MHZ)
+```
+
+####See also
 **-** [Back to Index](#index)
 
 
