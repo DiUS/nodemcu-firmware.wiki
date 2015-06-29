@@ -41,24 +41,24 @@
 ###wifi module
  - [wifi.setmode()](#wifisetmode)
  - [wifi.getmode()](#wifigetmode)
- - [wifi.getchannel()](#wifigetchannel) --Added on 07/16/2015
- - [wifi.setphymode()](#wifisetphymode) --Added on 07/16/2015
- - [wifi.getphymode()](#wifigetphymode) --Added on 07/16/2015
+ - [wifi.getchannel()](#wifigetchannel) --Added on 06/16/2015
+ - [wifi.setphymode()](#wifisetphymode) --Added on 06/16/2015
+ - [wifi.getphymode()](#wifigetphymode) --Added on 06/16/2015
  - [wifi.startsmart()](#wifistartsmart)
  - [wifi.stopsmart()](#wifistopsmart)
  - [wifi.sleeptype()](#wifisleeptype)
 
 ###wifi.sta sub-module
- - [wifi.sta.getconfig()](#wifistagetconfig) --Added on 07/16/2015
- - [wifi.sta.config()](#wifistaconfig) --Updated on 07/16/2015
+ - [wifi.sta.getconfig()](#wifistagetconfig) --Added on 06/16/2015
+ - [wifi.sta.config()](#wifistaconfig) --Updated on 06/16/2015
  - [wifi.sta.connect()](#wifistaconnect)
  - [wifi.sta.disconnect()](#wifistadisconnect)
  - [wifi.sta.autoconnect()](#wifistaautoconnect)
  - [wifi.sta.getip()](#wifistagetip)
  - [wifi.sta.setip()](#wifistasetip)
- - [wifi.sta.getmac()](#wifistagetmac) --Updated on 07/16/2015
- - [wifi.sta.setmac()](#wifistasetmac) --Updated on 07/16/2015
- - [wifi.sta.getap()](#wifistagetap) --Updated on 07/16/2015
+ - [wifi.sta.getmac()](#wifistagetmac) --Updated on 06/16/2015
+ - [wifi.sta.setmac()](#wifistasetmac) --Updated on 06/16/2015
+ - [wifi.sta.getap()](#wifistagetap) --Updated on 06/16/2015
  - [wifi.sta.status()](#wifistastatus)
  - [wifi.sta.getbroadcast()](#wifistagetbroadcast)
  
@@ -67,7 +67,7 @@
  - [wifi.ap.getip()](#wifiapgetip)
  - [wifi.ap.setip()](#wifiapsetip)
  - [wifi.ap.getmac()](#wifiapgetmac)
- - [wifi.ap.setmac()](#wifiapsetmac) --Updated on 07/16/2015
+ - [wifi.ap.setmac()](#wifiapsetmac) --Updated on 06/16/2015
  - [wifi.ap.getbroadcast()](#wifiapgetbroadcast)
 
 ###timer module
