@@ -470,7 +470,7 @@ number: system heap size left in bytes
 ####See also
 **-** [Back to Index](#index)
 
-
+<a id="nodekey"></a>
 ## node.key()
 ####Description
 define button function, button is connected to GPIO16.
@@ -496,7 +496,7 @@ nil
 
 **-** [Back to Index](#index)
 
-
+<a id="nodeled"></a>
 ## node.led()
 ####Description
 setup the on/off time for led, which connected to GPIO16, multiplexing with node.key()
@@ -523,7 +523,7 @@ nil
 
 **-** [Back to Index](#index)
 
-
+<a id="nodeinput"></a>
 ## node.input()
 ####Description
 accept a string and put the string into Lua interpretor.<br />
@@ -550,7 +550,7 @@ nil
 
 **-** [Back to Index](#index)
 
-
+<a id="nodeoutput"></a>
 ## node.output()
 ####Description
 direct output from lua interpretor to a call back function.
@@ -721,6 +721,8 @@ none
 
 
 #file module
+
+<a id="fileremove"></a>
 ## file.remove()
 ####Description
 remove file from file system.
@@ -747,7 +749,7 @@ nil
 
 **-** [Back to Index](#index)
 
-
+<a id="fileopen"></a>
 ## file.open()
 ####Description
 open file.
@@ -784,7 +786,7 @@ true: file opened ok.
 
 **-** [Back to Index](#index)
 
-
+<a id="fileclose"></a>
 ## file.close()
 ####Description
 close the file.
@@ -813,7 +815,7 @@ nil
 
 **-** [Back to Index](#index)
 
-
+<a id="filereadline"></a>
 ## file.readline()
 ####Description
 read one line of file which is opened before.
@@ -843,7 +845,7 @@ return nil when EOF.
 
 **-** [Back to Index](#index)
 
-
+<a id="filewriteline"></a>
 ## file.writeline()
 ####Description
 write string to file and add a '\n' at the end.
@@ -874,7 +876,7 @@ nil: there is error
 
 **-** [Back to Index](#index)
 
-
+<a id="fileread"></a>
 ## file.read()
 ####Description
 read content of file which is opened before.
@@ -911,7 +913,7 @@ return nil when EOF.
 
 **-** [Back to Index](#index)
 
-
+<a id="filewrite"></a>
 ## file.write()
 ####Description
 write string to file.
@@ -942,7 +944,7 @@ nil: there is error
 
 **-** [Back to Index](#index)
 
-
+<a id="fileflush"></a>
 ## file.flush()
 ####Description
 flush to file.
@@ -973,7 +975,7 @@ nil
 
 **-** [Back to Index](#index)
 
-
+<a id="fileseek"></a>
 ## file.seek()
 ####Description
 Sets and gets the file position, measured from the beginning of the file, to the position given by offset plus a base specified by the string whence.
@@ -1011,7 +1013,7 @@ fail: returns nil
 
 **-** [Back to Index](#index)
 
-
+<a id="filelist"></a>
 ## file.list()
 ####Description
 list all files.
@@ -1039,7 +1041,7 @@ a lua table which contains the {file name: file size} pairs
 
 **-** [Back to Index](#index)
 
-
+<a id="fileformat"></a>
 ## file.format()
 ####Description
 format file system.
@@ -1064,6 +1066,7 @@ nil
 
 **-** [Back to Index](#index)
 
+<a id="filerename"></a>
 ## file.rename()
 ####Description
 rename a file. **NOTE:** the current opened file will be closed.
@@ -1091,7 +1094,7 @@ true: rename ok.
 
 **-** [Back to Index](#index)
 
-
+<a id="filefsinfo"></a>
 ## file.fsinfo()
 ####Description
 Get file system info
@@ -1124,7 +1127,7 @@ Get file system info
 ##CONSTANT
 wifi.STATION, wifi.SOFTAP, wifi.STATIONAP
 
-
+<a id="wifisetmode"></a>
 ## wifi.setmode()
 ####Description
 setup wifi operation mode.
