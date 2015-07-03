@@ -1252,15 +1252,21 @@ wifi physical mode
 
 ## wifi.startsmart()
 ####Description
-starts to auto configuration, if success set up ssid and pwd automatically .
+starts to auto configuration, if success set up ssid and pwd automatically.<br />
+in new method, must using under wifi.STATION mode.
 
 ####Syntax
-wifi.startsmart(channel, function succeed_callback())
+[old] wifi.startsmart(channel, function succeed_callback())<br />
+[new] wifi.startsmart(type, function succeed_callback(ssid, password))
 
 ####Parameters
 
+[old]<br />
 channel: 1~13, startup channel for searching, if nil, default to 6.  20 seconds for each channel.<br />
-succeed_callback: callback function called after configuration, which is called when got password and connected to AP.
+succeed_callback: callback function called after configuration, which is called when got password and connected to AP.<br />
+[new]<br />
+type: 0~1. 0 means use ESP_TOUCH, 1 means use AIR_KISS. The APP (Android and iOS) can download with full source code from https://github.com/espressifapp. Note: dev096 branch only suppurt ESP Touch V021, please check out old version. <br />
+succeed_callback: with 2 arguments, ssid and password, called after configuration.
 
 ####Returns
 nil
@@ -1268,7 +1274,11 @@ nil
 ####Example
 
 ```lua
+    -- old
     wifi.startsmart(6, function() end)
+    -- new
+    wifi.setmode(wifi.STATION)
+    wifi.startsmart(0, function(ssid, password) print(string.format("Success. SSID:%s ; PASSWORD:%s")) end)
 ```
 
 ####See also
