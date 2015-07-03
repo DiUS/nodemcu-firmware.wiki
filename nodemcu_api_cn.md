@@ -8,147 +8,249 @@
 [新版GPIO索引](#new_gpio_map)<br />
 [旧版GPIO索引](#old_gpio_map)<br />
 ###node 模块
-[node.restart()](#nm_restart)<br />
-[node.dsleep()](#nm_dsleep)<br />
-[node.info()](#nm_info)<br />
-[node.chipid()](#nm_chipid)<br />
-[node.flashid()](#nm_flashid)<br />
-[node.heap()](#nm_heap)<br />
-[node.key()](#nm_key)<br />
-[node.led()](#nm_led)<br />
-[node.input()](#nm_input)<br />
-[node.output()](#nm_output)<br />
-[node.readvdd33()](#node_readvdd33)<br />
-[node.compile()](#node_compile)<br />
+ - [node.restart()](#noderestart)
+ - [node.dsleep()](#nodedsleep)
+ - [node.info()](#nodeinfo)
+ - [node.chipid()](#nodechipid)
+ - [node.flashid()](#nodeflashid)
+ - [node.heap()](#nodeheap)
+ - [node.key()](#nodekey) --deprecated
+ - [node.led()](#nodeled) --deprecated
+ - [node.input()](#nodeinput)
+ - [node.output()](#nodeoutput)
+ - [node.readvdd33()](#nodereadvdd33) --deprecated, moved to adc.readvdd33()
+ - [node.compile()](#nodecompile)
+ - [node.setcpufreq()](#nodesetcpufreq)
+ - [node.restore()](#noderestore) --Added on 07/04/2015
+
 ###file 模块
-[file.remove()](#fl_remove)<br />
-[file.open()](#fl_open)<br />
-[file.close()](#fl_close)<br />
-[file.readline()](#fl_readline)<br />
-[file.writeline()](#fl_writeline)<br />
-[file.read()](#fl_read)<br />
-[file.write()](#fl_write)<br />
-[file.flush()](#fl_flush)<br />
-[file.seek()](#fl_seek)<br />
-[file.list()](#fl_list)<br />
-[file.format()](#fl_format)<br />
+ - [file.remove()](#fileremove)
+ - [file.open()](#fileopen)
+ - [file.close()](#fileclose)
+ - [file.readline()](#filereadline)
+ - [file.writeline()](#filewriteline)
+ - [file.read()](#fileread)
+ - [file.write()](#filewrite)
+ - [file.flush()](#fileflush)
+ - [file.seek()](#fileseek)
+ - [file.list()](#filelist)
+ - [file.format()](#fileformat)
+ - [file.rename()](#filerename)
+ - [file.fsinfo()](#filefsinfo)
+
 ###wifi 模块
-[wifi.setmode(mode)](#wf_setmode)<br />
-[wifi.getmode(mode)](#wf_getmode)<br />
-[wifi.startsmart()](#wf_startsmart)<br />
-[wifi.stopsmart()](#wf_stopsmart)<br />
-[wifi.sleeptype()](#wf_sleeptype)<br />
+ - [wifi.setmode()](#wifisetmode)
+ - [wifi.getmode()](#wifigetmode)
+ - [wifi.getchannel()](#wifigetchannel) --Added on 06/16/2015
+ - [wifi.setphymode()](#wifisetphymode) --Added on 06/16/2015
+ - [wifi.getphymode()](#wifigetphymode) --Added on 06/16/2015
+ - [wifi.startsmart()](#wifistartsmart)
+ - [wifi.stopsmart()](#wifistopsmart)
+ - [wifi.sleeptype()](#wifisleeptype)
+
 ###wifi.sta 子模块
-[wifi.sta.config()](#ws_config)<br />
-[wifi.sta.connect()](#ws_connect)<br />
-[wifi.sta.disconnect()](#ws_disconnect)<br />
-[wifi.sta.autoconnect()](#ws_autoconnect)<br />
-[wifi.sta.getip()](#ws_getip)<br />
-[wifi.sta.setip()](#ws_setip)<br />
-[wifi.sta.getmac()](#ws_getmac)<br />
-[wifi.sta.setmac()](#ws_setmac)<br />
-[wifi.sta.getap()](#ws_getap)<br />
-[wifi.sta.status()](#ws_status)<br />
-[wifi.sta.getbroadcast()](#ws_getbroadcast)<br />
+ - [wifi.sta.getconfig()](#wifistagetconfig) --Added on 06/16/2015
+ - [wifi.sta.config()](#wifistaconfig) --Updated on 06/16/2015
+ - [wifi.sta.connect()](#wifistaconnect)
+ - [wifi.sta.disconnect()](#wifistadisconnect)
+ - [wifi.sta.autoconnect()](#wifistaautoconnect)
+ - [wifi.sta.getip()](#wifistagetip)
+ - [wifi.sta.setip()](#wifistasetip)
+ - [wifi.sta.getmac()](#wifistagetmac) --Updated on 06/16/2015
+ - [wifi.sta.setmac()](#wifistasetmac) --Updated on 06/16/2015
+ - [wifi.sta.getap()](#wifistagetap) --Updated on 06/16/2015
+ - [wifi.sta.status()](#wifistastatus)
+ - [wifi.sta.getbroadcast()](#wifistagetbroadcast)
+ 
 ###wifi.ap 子模块
-[wifi.ap.config()](#wa_config)<br />
-[wifi.ap.getip()](#wa_getip)<br />
-[wifi.ap.setip()](#wa_setip)<br />
-[wifi.ap.getmac()](#wa_getmac)<br />
-[wifi.ap.setmac()](#wa_setmac)<br />
-[wifi.ap.getbroadcast()](#wa_getbroadcast)<br />
+ - [wifi.ap.config()](#wifiapconfig)
+ - [wifi.ap.getip()](#wifiapgetip)
+ - [wifi.ap.setip()](#wifiapsetip)
+ - [wifi.ap.getmac()](#wifiapgetmac)
+ - [wifi.ap.setmac()](#wifiapsetmac) --Updated on 06/16/2015
+ - [wifi.ap.getbroadcast()](#wifiapgetbroadcast)
+
 ###timer 模块
-[tmr.delay()](#tm_delay)<br />
-[tmr.now()](#tm_now)<br />
-[tmr.alarm()](#tm_alarm)<br />
-[tmr.stop()](#tm_stop)<br />
-[tmr.wdclr()](#tm_wdclr)<br />
-[tmr.time()](#tm_time)<br />
+ - [tmr.delay()](#tmrdelay)
+ - [tmr.now()](#tmrnow)
+ - [tmr.alarm()](#tmralarm)
+ - [tmr.stop()](#tmrstop)
+ - [tmr.wdclr()](#tmrwdclr)
+ - [tmr.time()](#tmrtime)
+
 ###gpio 模块
-[gpio.mode()](#io_mode)<br />
-[gpio.read()](#io_read)<br />
-[gpio.write()](#io_write)<br />
-[gpio.trig()](#io_trig)<br />
+ - [gpio.mode()](#gpiomode)
+ - [gpio.read()](#gpioread)
+ - [gpio.write()](#gpiowrite)
+ - [gpio.trig()](#gpiotrig)
+
 ###pwm 模块
-[pwm.setup()](#pw_setup)<br />
-[pwm.close()](#pw_close)<br />
-[pwm.start()](#pw_start)<br />
-[pwm.stop()](#pw_stop)<br />
-[pwm.setclock()](#pw_setclock)<br />
-[pwm.getclock()](#pw_getclock)<br />
-[pwm.setduty()](#pw_setduty)<br />
-[pwm.getduty()](#pw_getduty)<br />
+- [pwm.setup()](#pwmsetup)
+- [pwm.close()](#pwmclose)
+- [pwm.start()](#pwmstart)
+- [pwm.stop()](#pwmstop)
+- [pwm.setclock()](#pwmsetclock)
+- [pwm.getclock()](#pwmgetclock)
+- [pwm.setduty()](#pwmsetduty)
+- [pwm.getduty()](#pwmgetduty)
+
 ###net 模块
-[net.createServer()](#nt_createServer)<br />
-[net.createConnection()](#nt_createConnection)<br />
-###net server 子模块
-[server:listen()](#ns_listen)<br />
-[server:close()](#ns_close)<br />
-###net socket 子模块
-[socket:connect()](#nk_connect)<br />
-[socket:send()](#nk_send)<br />
-[socket:on()](#nk_on)<br />
-[socket:close()](#nk_close)<br />
-[socket:dns()](#nk_dns)<br />
+ - [net.createServer()](#netcreateserver)
+ - [net.createConnection()](#netcreateconnection)
+
+###net.server 子模块
+ - [net.server:listen()](#netserverlisten)
+ - [net.server:close()](#netserverclose)
+
+###net.socket 子模块
+ - [net.socket:connect()](#netsocketconnect)
+ - [net.socket:send()](#netsocketsend)
+ - [net.socket:on()](#netsocketon)
+ - [net.socket:close()](#netsocketclose)
+ - [net.socket:dns()](#netsocketdns)
+
 ###i2c 模块
-[i2c.setup()](#ic_setup)<br />
-[i2c.start()](#ic_start)<br />
-[i2c.stop()](#ic_stop)<br />
-[i2c.address()](#ic_address)<br />
-[i2c.write()](#ic_write)<br />
-[i2c.read()](#ic_read)<br />
+ - [i2c.setup()](#i2csetup)
+ - [i2c.start()](#i2cstart)
+ - [i2c.stop()](#i2cstop)
+ - [i2c.address()](#i2caddress)
+ - [i2c.write()](#i2cwrite)
+ - [i2c.read()](#i2cread)
+
 ###adc 模块
-[adc.read()](#adc_read)<br />
+ - [adc.read()](#adcread)
+ - [adc.readvdd33()](#adcreadvdd33)
+
 ###uart 模块
-[uart.setup()](#uart_setup)<br />
-[uart.on()](#uart_on)<br />
-[uart.write()](#uart_write)<br />
+ - [uart.setup()](#uartsetup)
+ - [uart.on()](#uarton)
+ - [uart.write()](#uartwrite)
+
 ###1-wire 模块
-[ow.setup()](#ow_setup)<br />
-[ow.reset()](#ow_reset)<br />
-[ow.skip()](#ow_skip)<br />
-[ow.select()](#ow_select)<br />
-[ow.write()](#ow_write)<br />
-[ow.write_bytes()](#ow_write_bytes)<br />
-[ow.read()](#ow_read)<br />
-[ow.read_bytes()](#ow_read_bytes)<br />
-[ow.depower()](#ow_depower)<br />
-[ow.reset_search()](#ow_reset_search)<br />
-[ow.target_search()](#ow_target_search)<br />
-[ow.search()](#ow_search)<br />
-[ow.crc8()](#ow_crc8)<br />
-[ow.check_crc16()](#ow_check_crc16)<br />
-[ow.crc16()](#ow_crc16)<br />
+ - [ow.setup()](#owsetup)
+ - [ow.reset()](#owreset)
+ - [ow.skip()](#owskip)
+ - [ow.select()](#owselect)
+ - [ow.write()](#owwrite)
+ - [ow.write_bytes()](#owwritebytes)
+ - [ow.read()](#owread)
+ - [ow.read_bytes()](#owreadbytes)
+ - [ow.depower()](#owdepower)
+ - [ow.reset_search()](#owresetsearch)
+ - [ow.target_search()](#owtargetsearch)
+ - [ow.search()](#owsearch)
+ - [ow.crc8()](#owcrc8)
+ - [ow.check_crc16()](#owcheckcrc16)
+ - [ow.crc16()](#owcrc16)
+
 ###bit 模块
-[bit.bnot()](#bit_bnot)<br />
-[bit.band()](#bit_band)<br />
-[bit.bor()](#bit_bor)<br />
-[bit.bxor()](#bit_bxor)<br />
-[bit.lshift()](#bit_lshift)<br />
-[bit.rshift()](#bit_rshift)<br />
-[bit.arshift()](#bit_arshift)<br />
-[bit.bit()](#bit_bit)<br />
-[bit.set()](#bit_set)<br />
-[bit.clear()](#bit_clear)<br />
-[bit.isset()](#bit_isset)<br />
-[bit.isclear()](#bit_isclear)<br />
+ - [bit.bnot()](#bitbnot)
+ - [bit.band()](#bitband)
+ - [bit.bor()](#bitbor)
+ - [bit.bxor()](#bitbxor)
+ - [bit.lshift()](#bitlshift)
+ - [bit.rshift()](#bitrshift)
+ - [bit.arshift()](#bitarshift)
+ - [bit.bit()](#bitbit)
+ - [bit.set()](#bitset)
+ - [bit.clear()](#bitclear)
+ - [bit.isset()](#bitisset)
+ - [bit.isclear()](#bitisclear)
+
 ###spi 模块
-[spi.setup()](#spi_setup)<br />
-[spi.send()](#spi_send)<br />
-[spi.recv()](#spi_recv)<br />
+ - [spi.setup()](#spisetup)
+ - [spi.send()](#spisend)
+ - [spi.recv()](#spirecv)
+
 ###mqtt 模块
-[mqtt.Client()](#mqtt_client)<br />
-###mqtt client 子模块
-[mqtt:lwt()](#mqtt_lwt)<br />
-[mqtt:connect()](#mqtt_connect)<br />
-[mqtt:close()](#mqtt_close)<br />
-[mqtt:publish()](#mqtt_publish)<br />
-[mqtt:subscribe()](#mqtt_subscribe)<br />
-[mqtt:on()](#mqtt_on)<br />
-###WS2812模块
-[ws2812.writergb()](#ws2812_writergb)<br />
+ - [mqtt.Client()](#mqttclient)
+
+###mqtt.client 子模块
+ - [mqtt.client:lwt()](#mqttclientlwt)
+ - [mqtt.client:connect()](#mqttclientconnect)
+ - [mqtt.client:close()](#mqttclientclose)
+ - [mqtt.client:publish()](#mqttclientpublish)
+ - [mqtt.client:subscribe()](#mqttclientsubscribe)
+ - [mqtt.client:on()](#mqttclienton)
+
+###WS2812 模块
+ - [ws2812.writergb()](#ws2812_writergb)
+
+###cjson 模块
+ - [cjson.encode()](#cjson_encode)
+ - [cjson.decode()](#cjson_decode)
+
+###crypto 模块
+  - [crypto.hash()](#crypto_hash)
+  - [crypto.hmac()](#crypto_hmac)
+  - [crypto.mask()](#crypto_mask)
+  - [crypto.toHex()](#crypto_tohex)
+  - [crypto.toBase64()](#crypto_tobase64)
+
+###u8g 模块
+- [u8g.ssd1306_128x64_i2c()](#u8g_ssd1306_128x64_i2c)
+- [u8g.ssd1306_128x64_spi()](#u8g_ssd1306_128x64_spi)
+- [u8g.pcd8544_84x48()](#u8g.pcd8544_84x48)
+
+###u8g.disp 子模块
+- [u8g.disp:begin()](https://code.google.com/p/u8glib/wiki/userreference#begin)
+- [u8g.disp:drawBitmap()](#u8gdisp_drawBitmap)
+- [u8g.disp:drawBox()](https://code.google.com/p/u8glib/wiki/userreference#drawBox)
+- [u8g.disp:drawCircle()](https://code.google.com/p/u8glib/wiki/userreference#drawCircle)
+- [u8g.disp:drawDisc()](https://code.google.com/p/u8glib/wiki/userreference#drawDisc)
+- [u8g.disp:drawEllipse()](https://code.google.com/p/u8glib/wiki/userreference#drawEllipse)
+- [u8g.disp:drawFilledEllipse()](https://code.google.com/p/u8glib/wiki/userreference#drawFilledEllipse)
+- [u8g.disp:drawFrame()](https://code.google.com/p/u8glib/wiki/userreference#drawFrame)
+- [u8g.disp:drawHLine()](https://code.google.com/p/u8glib/wiki/userreference#drawHLine)
+- [u8g.disp:drawLine()](https://code.google.com/p/u8glib/wiki/userreference#drawLine)
+- [u8g.disp:drawPixel()](https://code.google.com/p/u8glib/wiki/userreference#drawPixel)
+- [u8g.disp:drawRBox()](https://code.google.com/p/u8glib/wiki/userreference#drawRBox)
+- [u8g.disp:drawRFrame()](https://code.google.com/p/u8glib/wiki/userreference#drawRFrame)
+- [u8g.disp:drawStr()](https://code.google.com/p/u8glib/wiki/userreference#drawStr)
+- [u8g.disp:drawStr90()](https://code.google.com/p/u8glib/wiki/userreference#drawStr90)
+- [u8g.disp:drawStr180()](https://code.google.com/p/u8glib/wiki/userreference#drawStr180)
+- [u8g.disp:drawStr270()](https://code.google.com/p/u8glib/wiki/userreference#drawStr270)
+- [u8g.disp:drawTriangle()](https://code.google.com/p/u8glib/wiki/userreference#drawTriangle)
+- [u8g.disp:drawVLine()](https://code.google.com/p/u8glib/wiki/userreference#drawVLine)
+- [u8g.disp:drawXBM()](#u8gdisp_drawXBM)
+- [u8g.disp:firstPage()](https://code.google.com/p/u8glib/wiki/userreference#firstPage)
+- [u8g.disp:getColorIndex()](https://code.google.com/p/u8glib/wiki/userreference#getColorIndex)
+- [u8g.disp:getFontAscent()](https://code.google.com/p/u8glib/wiki/userreference#getFontAscent)
+- [u8g.disp:getFontDescent()](https://code.google.com/p/u8glib/wiki/userreference#getFontDescent)
+- [u8g.disp:getFontLineSpacing()](https://code.google.com/p/u8glib/wiki/userreference#getFontLineSpacing)
+- [u8g.disp:getHeight()](https://code.google.com/p/u8glib/wiki/userreference#getHeight)
+- [u8g.disp:getMode()](https://code.google.com/p/u8glib/wiki/userreference#getMode)
+- [u8g.disp:getWidth()](https://code.google.com/p/u8glib/wiki/userreference#getWidth)
+- [u8g.disp:getStrWidth()](https://code.google.com/p/u8glib/wiki/userreference#getStrWidth)
+- [u8g.disp:nextPage()](https://code.google.com/p/u8glib/wiki/userreference#nextPage)
+- [u8g.disp:setColorIndex()](https://code.google.com/p/u8glib/wiki/userreference#setColorIndex)
+- [u8g.disp:setDefaultBackgroundColor()](https://code.google.com/p/u8glib/wiki/userreference#setDefaultBackgroundColor)
+- [u8g.disp:setDefaultForegroundColor()](https://code.google.com/p/u8glib/wiki/userreference#setDefaultForegroundColor)
+- [u8g.disp:setFont()](#u8gdisp_setFont)
+- [u8g.disp:setFontLineSpacingFactor()](https://code.google.com/p/u8glib/wiki/userreference#setFontLineSpacingFactor)
+- [u8g.disp:setFontPosBaseline()](https://code.google.com/p/u8glib/wiki/userreference#setFontPosBaseline)
+- [u8g.disp:setFontPosBottom()](https://code.google.com/p/u8glib/wiki/userreference#setFontPosBottom)
+- [u8g.disp:setFontPosCenter()](https://code.google.com/p/u8glib/wiki/userreference#setFontPosCenter)
+- [u8g.disp:setFontPosTop()](https://code.google.com/p/u8glib/wiki/userreference#setFontPosTop)
+- [u8g.disp:setFontRefHeightAll()](https://code.google.com/p/u8glib/wiki/userreference#setFontRefHeightAll)
+- [u8g.disp:setFontRefHeightExtendedText()](https://code.google.com/p/u8glib/wiki/userreference#setFontRefHeightExtendedText)
+- [u8g.disp:setFontRefHeightText()](https://code.google.com/p/u8glib/wiki/userreference#setFontRefHeightText)
+- [u8g.disp:setRot90()](https://code.google.com/p/u8glib/wiki/userreference#setRot90)
+- [u8g.disp:setRot180()](https://code.google.com/p/u8glib/wiki/userreference#setRot180)
+- [u8g.disp:setRot270()](https://code.google.com/p/u8glib/wiki/userreference#setRot270)
+- [u8g.disp:setScale2x2()](https://code.google.com/p/u8glib/wiki/userreference#setScale2x2)
+- [u8g.disp:sleepOn()](https://code.google.com/p/u8glib/wiki/userreference#sleepOn)
+- [u8g.disp:sleepOff()](https://code.google.com/p/u8glib/wiki/userreference#sleepOff)
+- [u8g.disp:undoRotation()](https://code.google.com/p/u8glib/wiki/userreference#undoRotation)
+- [u8g.disp:undoScale()](https://code.google.com/p/u8glib/wiki/userreference#undoScale)
+
+###dht 模块
+ - [dht.read()](#dhtread)
+ - [dht.read11()](#dhtread11)
+ - [dht.readxx()](#dhtreadxx)
 
 **-**[Back to Index](#index)
+
 <a id="change_log"></a>
 ###变更日志: 
 2014-12-30<br />
