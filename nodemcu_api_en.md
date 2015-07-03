@@ -177,6 +177,13 @@
 ###WS2812 module
  - [ws2812.writergb()](#ws2812_writergb)
 
+###crypto module
+  - [crypto.hash()](#crypto_hash)
+  - [crypto.hmac()](#crypto_hmac)
+  - [crypto.mask()](#crypto_mask)
+  - [crypto.toHex()](#crypto_tohex)
+  - [crypto.toBase64()](#crypto_tobase64)
+
 ###cjson module
  - [cjson.encode()](#cjson_encode)
  - [cjson.decode()](#cjson_decode)
