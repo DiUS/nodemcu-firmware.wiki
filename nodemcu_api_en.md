@@ -1278,7 +1278,11 @@ nil
     wifi.startsmart(6, function() end)
     -- new
     wifi.setmode(wifi.STATION)
-    wifi.startsmart(0, function(ssid, password) print(string.format("Success. SSID:%s ; PASSWORD:%s")) end)
+    wifi.startsmart(0, 
+        function(ssid, password) 
+            print(string.format("Success. SSID:%s ; PASSWORD:%s"))
+        end
+    )
 ```
 
 ####See also
