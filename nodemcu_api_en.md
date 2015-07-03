@@ -305,6 +305,8 @@ See NodeMCU flash tool:<br />
 
 
 #node module
+
+<a id="noderestart"></a>
 ## node.restart()
 ####Description
 restart the chip.
@@ -327,7 +329,7 @@ node.restart()
 ####See also
  - [Back to Index](#index)
 
-
+<a id="nodedsleep"></a>
 ## node.dsleep()
 ####Description
 Enter deep sleep mode, wake up when timed out.
@@ -368,7 +370,7 @@ More details as follows:<br />
 ####See also
 **-** [Back to Index](#index)
 
-
+<a id="nodeinfo"></a>
 ## node.info()
 ####Description
 return NodeMCU version, chipid, flashid, flash size, flash mode, flash speed.
@@ -399,7 +401,7 @@ return NodeMCU version, chipid, flashid, flash size, flash mode, flash speed.
 ####See also
 **-** [Back to Index](#index)
 
-
+<a id="nodechipid"></a>
 ## node.chipid()
 ####Description
 return chip ID
@@ -422,7 +424,7 @@ number:chip ID
 ####See also
 **-** [Back to Index](#index)
 
-
+<a id="nodeflashid"></a>
 ## node.flashid()
 ####Description
 return flashid ID
@@ -445,7 +447,7 @@ number:flash ID
 ####See also
 **-** [Back to Index](#index)
 
-
+<a id="nodeheap"></a>
 ## node.heap()
 ####Description
 return the remain HEAP size in bytes
