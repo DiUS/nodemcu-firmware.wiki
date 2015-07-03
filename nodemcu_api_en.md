@@ -177,16 +177,16 @@
 ###WS2812 module
  - [ws2812.writergb()](#ws2812_writergb)
 
+###cjson module
+ - [cjson.encode()](#cjson_encode)
+ - [cjson.decode()](#cjson_decode)
+
 ###crypto module
   - [crypto.hash()](#crypto_hash)
   - [crypto.hmac()](#crypto_hmac)
   - [crypto.mask()](#crypto_mask)
   - [crypto.toHex()](#crypto_tohex)
   - [crypto.toBase64()](#crypto_tobase64)
-
-###cjson module
- - [cjson.encode()](#cjson_encode)
- - [cjson.decode()](#cjson_decode)
 
 ###u8g module
 - [u8g.ssd1306_128x64_i2c()](#u8g_ssd1306_128x64_i2c)
@@ -4162,6 +4162,122 @@ for k,v in pairs(t) do print(k,v) end
 ```
 
 **-** [Back to Index](#index)
+
+
+#Crypto Module
+<a id="crypto_hash"></a>
+## crypto.hash()
+####Description
+Compute a cryptographic hash of a Lua string.
+
+####Syntax
+digest = crypto.hash(algo, str)
+
+####Parameters
+algo = hash algorithm to use, case insensitive string <br />
+str = data to calculate the hash for<br />
+
+Supported hash algorithms are:
+  - MD2 (not available by default, has to be explicitly enabled in user_config.h)
+  - MD5
+  - SHA1
+  - SHA256, SHA384, SHA512 (unless disabled in user_config.h)
+
+####Return
+A binary string containing the message digest. To obtain the textual version (ASCII hex characters), please use [crypto.toHex()](#crypto_tohex).
+
+####Example
+```lua
+print(crypto.toHex(crypto.hash("sha1","abc")))
+```
+
+<a id="crypto_hmac"></a>
+## crypto.hmac()
+####Description
+Compute a HMAC (Hashed Message Authentication Code) signature for a Lua string.
+
+####Syntax
+signature = crypto.hmac(algo, str, key)
+
+####Parameters
+algo = hash algorithm to use, case insensitive string <br />
+str = data to calculate the hash for<br />
+key = key to use for signing, may be a binary string<br />
+
+Supported hash algorithms are:
+  - MD2 (not available by default, has to be explicitly enabled in user_config.h)
+  - MD5
+  - SHA1
+  - SHA256, SHA384, SHA512 (unless disabled in user_config.h)
+
+####Return
+A binary string containing the HMAC signature. Use [crypto.toHex()](#crypto_tohex) to obtain the textual version.
+
+####Example
+```lua
+print(crypto.toHex(crypto.hmac("sha1","abc","mysecret")))
+```
+
+<a id="crypto_mask"></a>
+## crypto.mask()
+####Description
+Applies an XOR mask to a Lua string.
+
+####Syntax
+masked = crypto.mask (message, mask)
+
+####Parameters
+message = message to mask<br />
+mask = the mask to apply, repeated if shorter than the message<br />
+
+####Return
+The masked message, as a binary string. Use [crypto.toHex()](#crypto_tohex) to get a textual representation of it.
+
+####Example
+```lua
+print(crypto.toHex(crypto.mask("some message to obscure","X0Y7")))
+```
+
+<a id="crypto_tohex"></a>
+## crypto.toHex()
+####Description
+Provides an ASCII hex representation of a (binary) Lua string. Each byte in the input string is represented as two hex characters in the output.
+
+####Syntax
+hexstr = crypto.toHex(binary)
+
+####Parameters
+binary = input string to get hex representation for<br />
+
+####Return
+An ASCII hex string.
+
+####Example
+```lua
+print(crypto.toHex(crypto.hash("sha1","abc")))
+```
+
+<a id="crypto_tobase64"></a>
+## crypto.toBase64()
+####Description
+Provides a Base64 representation of a (binary) Lua string.
+
+####Syntax
+b64 = crypto.toBase64(binary)
+
+####Parameters
+binary = input string to Base64 encode<br />
+
+####Return
+A Base64 encoded string.
+
+####Example
+```lua
+print(crypto.toBase64(crypto.hash("sha1","abc")))
+```
+
+**-** [Back to Index](#index)
+
 
 #u8g module
 ##CONSTANT
