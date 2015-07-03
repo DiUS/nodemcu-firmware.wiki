@@ -22,6 +22,7 @@
  - [node.readvdd33()](#nodereadvdd33) --deprecated, moved to adc.readvdd33()
  - [node.compile()](#nodecompile)
  - [node.setcpufreq()](#nodesetcpufreq)
+ - [node.restore()](#noderestore) --Added on 07/04/2015
 
 ###file module
  - [file.remove()](#fileremove)
@@ -599,7 +600,7 @@ nil
 
 **-** [Back to Index](#index)
 
-
+<a id="nodereadv33"></a>
 ## node.readvdd33()
 ####Description
 Reading vdd33 pin voltage
@@ -633,6 +634,7 @@ output
 
 **-** [Back to Index](#index)
 
+<a id="nodecompile"></a>
 ## node.compile()
 ####Description
 compile lua text file into lua bytecode file, and save it as .lc file.
@@ -663,7 +665,7 @@ nil
 
 **-** [Back to Index](#index)
 
-
+<a id="nodesetcpufreq"></a>
 ## node.setcpufreq()
 ####Description
 Change the working CPU Frequency
@@ -684,6 +686,35 @@ return targe CPU Frequency
 ```
 
 ####See also
+
+**-**   []()
+
+**-** [Back to Index](#index)
+
+<a id="noderestore"></a>
+## node.restore()
+####Description
+Restore all configuration of Wi-Fi system.
+
+####Syntax
+node.restore()
+
+####Parameters
+none
+
+####Returns
+none
+
+####Example
+
+```lua
+    node.restore()
+```
+
+####See also
+
+**-**   []()
+
 **-** [Back to Index](#index)
 
 
