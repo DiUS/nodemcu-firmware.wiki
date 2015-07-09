@@ -1730,14 +1730,14 @@ nil
     wifi.sta.getap(listap)
 
   -- Print AP list that is easier to read
-    function listap(t)  (SSID : Authmode, RSSI, BSSID, Channel)
-     print("\n\t\t\tSSID\t\t\t\t\tBSSID\t\t\t  RSSI\t\tAUTHMODE\t\tCHANNEL")
-      for ssid,v in pairs(t) do
-       local authmode, rssi, bssid, channel = string.match(v, "(.*),(-?%d+),(%d+),(%d+)")
-        print(string.format("%32.s",ssid).."\t"..bssid.."\t  "..rssi.."\t\t"..authmode.."\t\t\t"..channel)
-      end
-    end
-    wifi.sta.getap(listap)
+	function listap(t) -- (SSID : Authmode, RSSI, BSSID, Channel)
+		print("\n"..string.format("%32s","SSID").."\tBSSID\t\t\t\t  RSSI\t\tAUTHMODE\tCHANNEL")
+		for ssid,v in pairs(t) do
+			local authmode, rssi, bssid, channel = string.match(v, "([^,]+),([^,]+),([^,]+),([^,]+)")
+			print(string.format("%32s",ssid).."\t"..bssid.."\t  "..rssi.."\t\t"..authmode.."\t\t\t"..channel)
+		end
+	end
+	wifi.sta.getap(listap)
 
 --NOTE: The rest of the examples use the new style output format
 
@@ -1750,10 +1750,10 @@ nil
     wifi.sta.getap(1, listap)
 
   -- Print AP list that is easier to read
-    function listap(t)  (SSID : Authmode, RSSI, BSSID, Channel)
+    function listap(t) -- (SSID : Authmode, RSSI, BSSID, Channel)
      print("\n\t\t\tSSID\t\t\t\t\tBSSID\t\t\t  RSSI\t\tAUTHMODE\t\tCHANNEL")
       for bssid,v in pairs(t) do
-       local ssid, rssi, authmode, channel = string.match(v, "(.*),(-?%d+),(%d+),(%d+)")
+       local ssid, rssi, authmode, channel = string.match(v, "([^,]+),([^,]+),([^,]+),([^,]+)")
         print(string.format("%32.s",ssid).."\t"..bssid.."\t  "..rssi.."\t\t"..authmode.."\t\t\t"..channel)
       end
     end
@@ -1763,7 +1763,7 @@ nil
     function listap(t)
      print("\n\t\t\tSSID\t\t\t\t\tBSSID\t\t\t  RSSI\t\tAUTHMODE\t\tCHANNEL")
       for bssid,v in pairs(t) do
-       local ssid, rssi, authmode, channel = string.match(v, "(.*),(-?%d+),(%d+),(%d+)")
+       local ssid, rssi, authmode, channel = string.match(v, "([^,]+),([^,]+),([^,]+),([^,]+)")
         print(string.format("%32.s",ssid).."\t"..bssid.."\t  "..rssi.."\t\t"..authmode.."\t\t\t"..channel)
       end
     end
@@ -1777,7 +1777,7 @@ nil
    --get RSSI for currently configured AP
    function listap(t)
      for bssid,v in pairs(t) do
-      local ssid, rssi, authmode, channel = string.match(v, "(.*),(-?%d+),(%d+),(%d+)")
+      local ssid, rssi, authmode, channel = string.match(v, "([^,]+),([^,]+),([^,]+),([^,]+)")
        print("CURRENT RSSI IS: "..rssi)
      end
    end
