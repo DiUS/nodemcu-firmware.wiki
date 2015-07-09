@@ -1,1 +1,1 @@
-Welcome to the nodemcu-firmware wiki!
+Feature documentation for various Lua modules under development.
