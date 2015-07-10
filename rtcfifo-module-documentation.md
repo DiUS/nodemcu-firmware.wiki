@@ -16,7 +16,7 @@ The rtcfifo module implements a first-in,first-out storage intended for sensor r
   - Values are limited to 16 bits of precision, but have a separate field for storing an E<sup>-n</sup> multiplier. This allows for high fidelity even when working with very small values. The effective range is thus 1E<sup>-7</sup> to 65535.
   - Sensor names are limited to a maximum of 4 characters.
 
-**Important:** This module uses two sets of RTC memory slots, 8-18 for its control block, and a variable number of slots for samples and sensor names. By default these span 32-127, but this is configurable. Slots are claimed when `rtcfifo.prepare()` is called.
+**Important:** This module uses two sets of RTC memory slots, 10-20 for its control block, and a variable number of slots for samples and sensor names. By default these span 32-127, but this is configurable. Slots are claimed when `rtcfifo.prepare()` is called.
 
 ####See also
   - [rtcmem module]
@@ -38,7 +38,7 @@ Calling `rtcfifo.prepare()` unconditionally re-initializes the storage - any sam
 ####Example
 ```lua
 rtcfifo.prepare() -- Initialize with default values
-rtcfifo.prepare({storage_begin=19, storage_end=128}) -- Use RTC slots 19 and up for variable storage
+rtcfifo.prepare({storage_begin=21, storage_end=128}) -- Use RTC slots 19 and up for variable storage
 ```
 
 
