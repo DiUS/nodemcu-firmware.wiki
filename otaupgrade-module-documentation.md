@@ -11,8 +11,10 @@ The boot loader built as part of the regular NodeMCU build, and it resides in th
 ## Installing the NodeMCU Bootloader
 As mentioned, the boot loader resides in the first page of the flash and therefore must be written to offset 0 during installation. Note that esptool typically erases more than the 4k used by the boot loader, so the boot loader should be the first to be flashed prior to the initial NodeMCU firmware.
 
+**Important:** when installing the boot loader, the correct flash size *MUST* be specified using the -fs option, or you will likely end up with cyclic reboots.
+
 ```
-$ esptool --port /dev/ttyUSB0 --baud 460800  write_flash -fs 32m 0 nodemcu-boot/bin/nodemcu-boot-115200.bin 
+$ esptool --port /dev/ttyUSB0 write_flash -fs 32m 0 nodemcu-boot/bin/nodemcu-boot-115200.bin 
 Connecting...
 Erasing flash...
 Writing at 0x00000000... (100 %)
@@ -35,6 +37,25 @@ nodemcu-boot/mkespimage.py elf2ota -o nodemcu.test.ota app/.output/eagle/debug/i
 
 There is also a `--max_tests` argument which may be passed to control the number of boots allowed before forcing a rollback. The default is 3.
 
+## Flashing the initial OTA image
+Assuming you have already flashed the boot loader and generated an OTA image with the `--initially_valid` switch, flashing it can be done to offset 0x1000 in either slot:
+```
+$ esptool --port /dev/ttyUSB0 write_flash 0x1000 nodemcu.initial.ota
+Connecting...
+Erasing flash...
+Writing at 0x00078800... (100 %)
+
+Leaving...
+```
+or
+```
+$ esptool --port /dev/ttyUSB0 write_flash 0x101000 nodemcu.initial.ota
+Connecting...
+Erasing flash...
+Writing at 0x00178800... (100 %)
+
+Leaving...
+```
 ---
 
 ###otaupgrade module
